@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { CATEGORIES, SAN_LUIS_PROJECT } from '../data/luterosData';
+import { Link, useNavigate } from 'react-router-dom';
+import { BRAND_PHOTOS, CATEGORIES, FEATURED_SOLUTIONS, SAN_LUIS_PROJECT } from '../data/luterosData';
 
 type SectorFilter = 'todos' | 'hogar' | 'corporativo';
 
@@ -34,8 +34,24 @@ const PORTFOLIO_ITEMS = [
     id: 'port-oficina',
     sector: 'corporativo' as const,
     title: 'Implementación Integral de Oficinas',
-    location: 'Salas de Directorio y Trabajo',
+    location: 'Espacios Operativos y Colaborativos',
     image: CATEGORIES[3].image,
+    serviceName: 'Oficinas e Implementación',
+  },
+  {
+    id: 'port-directorio',
+    sector: 'corporativo' as const,
+    title: 'Sala de Directorio Corporativo',
+    location: 'Mesa, acústica e iluminación',
+    image: FEATURED_SOLUTIONS[3].variants[0].image,
+    serviceName: 'Oficinas e Implementación',
+  },
+  {
+    id: 'port-recepcion',
+    sector: 'corporativo' as const,
+    title: 'Recepción y Muro Corporativo',
+    location: 'Señalética e imagen empresarial',
+    image: BRAND_PHOTOS.corporateWall,
     serviceName: 'Oficinas e Implementación',
   },
 ];
@@ -43,6 +59,7 @@ const PORTFOLIO_ITEMS = [
 export function ProjectsPage() {
   const [selectedSanLuisIdx, setSelectedSanLuisIdx] = useState(0);
   const [filter, setFilter] = useState<SectorFilter>('todos');
+  const viewerRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
   const activeSanLuisPhoto =
@@ -53,17 +70,28 @@ export function ProjectsPage() {
       ? PORTFOLIO_ITEMS
       : PORTFOLIO_ITEMS.filter((item) => item.sector === filter);
 
+  const handleSelectPhoto = (idx: number) => {
+    setSelectedSanLuisIdx(idx);
+    if (viewerRef.current) {
+      const rect = viewerRef.current.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > window.innerHeight) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        viewerRef.current.scrollIntoView({
+          behavior: reduced ? 'auto' : 'smooth',
+          block: 'nearest',
+        });
+      }
+    }
+  };
+
   return (
     <>
       <section className="border-b border-white/10 bg-[#121316] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-helvetica text-[11px] font-bold uppercase tracking-[0.18em] text-red-500">
-            Portafolio y Obras Reales
-          </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
             Proyectos Instalados
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
             Evidencia real de remodelaciones residenciales, mobiliario empotrado e implementación corporativa en Lima y el Perú.
           </p>
         </div>
@@ -71,26 +99,31 @@ export function ProjectsPage() {
 
       <section className="bg-[#16171a] py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-stretch overflow-hidden rounded-[18px] border border-white/10 bg-[#1d1f24] lg:grid-cols-12">
-            <div className="relative h-[340px] w-full overflow-hidden bg-[#111215] sm:h-[420px] lg:col-span-6 lg:h-full lg:min-h-[480px]">
+          <div
+            ref={viewerRef}
+            className="grid items-stretch overflow-hidden rounded-[18px] border border-white/10 bg-[#1d1f24] lg:grid-cols-12"
+          >
+            {/* Bounded dark stage keeps real field photos crisp without upscaling small shots across 600px+ */}
+            <div className="relative min-h-[420px] w-full overflow-hidden bg-[#111215] sm:min-h-[520px] lg:col-span-7 lg:min-h-[600px]">
               <img
+                key={activeSanLuisPhoto.label}
                 src={activeSanLuisPhoto.src}
                 alt={activeSanLuisPhoto.alt}
-                className="absolute inset-0 block h-full w-full object-cover"
+                className="img-settle absolute inset-0 h-full w-full object-cover object-center"
               />
-              <span className="absolute bottom-[15px] right-[15px] rounded-[4px] bg-black/75 px-[9px] py-[2px] text-[13px] font-medium text-white">
+              <span className="absolute bottom-4 right-4 rounded-[6px] border border-white/10 bg-[#16171a]/90 px-3 py-1 text-[13px] font-medium text-white backdrop-blur-xs">
                 {activeSanLuisPhoto.label} · {activeSanLuisPhoto.date}
               </span>
             </div>
 
-            <div className="flex flex-col justify-center p-7 sm:p-11 lg:col-span-6">
-              <span className="inline-block w-fit rounded-full bg-red-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+            <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-5">
+              <span className="inline-block w-fit rounded-full bg-red-600 px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-white">
                 {SAN_LUIS_PROJECT.badge}
               </span>
               <h2 className="mt-3 text-3xl font-extrabold text-white">
                 {SAN_LUIS_PROJECT.title}
               </h2>
-              <p className="mt-1 text-xs font-bold text-red-400">
+              <p className="mt-1 text-[13px] font-bold text-red-400">
                 {SAN_LUIS_PROJECT.subtitle}
               </p>
               <p className="mt-3.5 text-sm leading-relaxed text-zinc-300">
@@ -100,7 +133,7 @@ export function ProjectsPage() {
               <ul className="mt-5 space-y-2">
                 {SAN_LUIS_PROJECT.deliverables.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm font-medium text-zinc-200">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-500" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -114,7 +147,7 @@ export function ProjectsPage() {
                       state: { service: 'Proyecto Cocina San Luis (Similar)' },
                     })
                   }
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-xs font-bold text-white transition-colors hover:bg-white hover:text-[#111111] sm:text-sm"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-bold text-white transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-[#111111] active:scale-[0.97]"
                 >
                   <span>Cotizar remodelación similar</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -125,31 +158,34 @@ export function ProjectsPage() {
 
           <div className="mt-10">
             <h3 className="text-lg font-extrabold text-white">
-              Galería del proceso y entrega ({SAN_LUIS_PROJECT.gallery.length} vistas)
+              Galería real del proyecto ({SAN_LUIS_PROJECT.gallery.length} vistas)
             </h3>
-            <div className="mt-4 grid grid-cols-2 gap-[20px] sm:grid-cols-3 lg:grid-cols-6">
+            <p className="mt-1 text-sm text-zinc-400">
+              Selecciona cualquier vista para inspeccionar el antes, la distribución final y los herrajes instalados.
+            </p>
+            <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
               {SAN_LUIS_PROJECT.gallery.map((photo, idx) => {
                 const selected = idx === selectedSanLuisIdx;
                 return (
                   <button
                     key={photo.label}
                     type="button"
-                    onClick={() => setSelectedSanLuisIdx(idx)}
+                    onClick={() => handleSelectPhoto(idx)}
                     aria-label={`Ampliar ${photo.label}`}
                     aria-pressed={selected}
-                    className={`group relative aspect-[4/5] w-full overflow-hidden rounded-[8px] shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-all ${
+                    className={`group relative aspect-[4/5] w-full overflow-hidden rounded-[10px] bg-[#111215] text-left shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-[transform,box-shadow] duration-150 ease-out active:scale-[0.98] ${
                       selected
                         ? 'ring-2 ring-red-500 ring-offset-2 ring-offset-[#16171a]'
-                        : 'hover:-translate-y-0.5'
+                        : 'hover-lift'
                     }`}
                   >
                     <img
                       src={photo.src}
                       alt={photo.alt}
                       loading="lazy"
-                      className="block h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="hover-zoom block h-full w-full object-cover"
                     />
-                    <span className="absolute bottom-[15px] right-[15px] rounded-[4px] bg-black/75 px-[9px] py-[2px] text-[12px] font-medium tracking-[0.1px] text-white">
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3 pb-2.5 pt-6 text-[13px] font-semibold text-white">
                       {photo.label}
                     </span>
                   </button>
@@ -172,18 +208,18 @@ export function ProjectsPage() {
               </p>
             </div>
 
-            <div className="inline-flex rounded-full border border-white/15 bg-[#1d1f24] p-1">
+            <div className="flex flex-wrap gap-2 rounded-2xl border border-white/15 bg-[#1d1f24] p-1.5 sm:inline-flex sm:rounded-full">
               {[
                 { id: 'todos' as const, label: 'Todos' },
-                { id: 'hogar' as const, label: 'Hogar – Residencial' },
-                { id: 'corporativo' as const, label: 'Oficinas – Corporativo' },
+                { id: 'hogar' as const, label: 'Hogar · Residencial' },
+                { id: 'corporativo' as const, label: 'Oficinas · Corporativo' },
               ].map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setFilter(tab.id)}
                   aria-pressed={filter === tab.id}
-                  className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
+                  className={`min-h-10 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
                     filter === tab.id
                       ? 'bg-red-600 text-white'
                       : 'text-zinc-300 hover:text-white'
@@ -195,38 +231,37 @@ export function ProjectsPage() {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-[24px] sm:grid-cols-2">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visiblePortfolio.map((item) => (
-              <article
+              <Link
                 key={item.id}
-                onClick={() =>
-                  navigate('/cotizar', { state: { service: item.serviceName } })
-                }
-                className="group relative min-h-[300px] cursor-pointer overflow-hidden rounded-[16px] border border-white/10 bg-[#111215] sm:min-h-[340px]"
+                to="/cotizar"
+                state={{ service: item.serviceName }}
+                className="group hover-lift relative block min-h-[300px] overflow-hidden rounded-[16px] border border-white/10 bg-[#111215] transition-[transform,border-color] duration-150 ease-out active:scale-[0.985] sm:min-h-[320px]"
               >
                 <img
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.025]"
+                  className="hover-zoom absolute inset-0 h-full w-full object-cover object-center"
                 />
 
                 <span
-                  className={`absolute left-[24px] top-[20px] z-[1] rounded-[6px] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white ${
-                    item.sector === 'hogar' ? 'bg-red-600' : 'bg-[#111111]'
+                  className={`absolute left-5 top-5 z-[1] rounded-[6px] px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-white ${
+                    item.sector === 'hogar' ? 'bg-red-600' : 'bg-[#16171a]/90 border border-white/15'
                   }`}
                 >
-                  {item.sector === 'hogar' ? 'Hogar – Residencial' : 'Oficinas – Corporativo'}
+                  {item.sector === 'hogar' ? 'Hogar · Residencial' : 'Oficinas · Corporativo'}
                 </span>
 
-                <div className="absolute bottom-[24px] left-[24px] z-[1] max-w-[calc(100%-48px)] rounded-[12px] border border-white/15 bg-[#16171a]/92 px-[20px] py-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md">
-                  <h3 className="text-lg font-extrabold text-white">{item.title}</h3>
-                  <p className="mt-0.5 inline-flex items-center gap-2 text-xs font-semibold text-zinc-300 transition-colors group-hover:text-red-400 sm:text-sm">
+                <div className="absolute bottom-5 left-5 right-5 z-[1] rounded-[12px] border border-white/15 bg-[#16171a]/92 px-4 py-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md">
+                  <h3 className="text-base font-extrabold text-white">{item.title}</h3>
+                  <p className="mt-1 inline-flex items-center gap-2 text-[13px] font-semibold text-zinc-300 transition-colors group-hover:text-red-400">
                     <span>{item.location} · Cotizar similar</span>
-                    <ArrowRight className="h-4 w-4 text-red-500" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
                   </p>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
