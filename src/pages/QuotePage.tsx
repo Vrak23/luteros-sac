@@ -55,7 +55,7 @@ export function QuotePage() {
               href={`mailto:${COMPANY_INFO.email}`}
               className="hover-lift flex items-center gap-4 rounded-[16px] border border-white/10 bg-[#1d1f24] p-5 transition-[transform,border-color] duration-150 ease-out hover:border-red-500 active:scale-[0.985]"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#111215] text-red-400">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#111215] text-red-600">
                 <Mail className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -67,7 +67,7 @@ export function QuotePage() {
             </a>
 
             <div className="flex items-center gap-4 rounded-[16px] border border-white/10 bg-[#1d1f24] p-5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#111215] text-red-400">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#111215] text-red-600">
                 <Globe className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -77,7 +77,7 @@ export function QuotePage() {
                 <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-bold text-white">
                   <span>{COMPANY_INFO.website}</span>
                   <span className="inline-flex items-center gap-1 text-zinc-300">
-                    <MapPin className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 text-red-600" aria-hidden="true" />
                     <span>{COMPANY_INFO.location}</span>
                   </span>
                 </div>
@@ -126,7 +126,7 @@ export function QuotePage() {
                       className="flex min-h-12 w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-white/[0.02] active:scale-[0.995]"
                     >
                       <span className="text-sm font-extrabold text-white sm:text-[15px]">{faq.q}</span>
-                      <span className="shrink-0 text-red-400">
+                      <span className="shrink-0 text-red-600">
                         {expanded ? (
                           <Minus className="h-4 w-4" aria-hidden="true" />
                         ) : (

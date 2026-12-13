@@ -8,6 +8,24 @@
         "value": "montserrat",
         "createdAt": "2026-12-09T18:45:56.574Z",
         "reason": "incumbent brand typeface from BROCHURE - LUTEROSB (src/index.css:3)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/components/Hero.tsx"
+        ],
+        "createdAt": "2026-12-13T18:46:21.434Z",
+        "reason": "user confirmed: selected Propuesta 2B (hero_propuesta_2b_diagram_1797187010222.jpg) featuring the left crimson accent bar"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/Hero.tsx"
+        ],
+        "createdAt": "2026-12-13T18:46:21.588Z",
+        "reason": "user confirmed: selected Propuesta 2B (Degradado metálico + Anillos técnicos) with metallic gradient on EN 3D."
       }
     ]
   }

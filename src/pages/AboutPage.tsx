@@ -42,7 +42,7 @@ export function AboutPage() {
 
               <div className="mt-6 border-t border-white/10 pt-5">
                 <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-zinc-300">
-                  <Building2 className="h-4 w-4 text-red-400" aria-hidden="true" />
+                  <Building2 className="h-4 w-4 text-red-600" aria-hidden="true" />
                   <span>Sectores atendidos en el Perú</span>
                 </p>
                 <p className="mt-2 text-sm font-semibold text-zinc-200">
@@ -52,7 +52,7 @@ export function AboutPage() {
             </div>
 
             <div className="flex flex-col items-center justify-end bg-[#0f1012] px-6 pt-6 text-center text-white lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-widest text-red-400">
+              <p className="text-xs font-bold uppercase tracking-widest text-red-600">
                 Construcción Integral · {COMPANY_INFO.year}
               </p>
               <p className="mt-1 text-base font-extrabold">{COMPANY_INFO.name}</p>
@@ -68,7 +68,7 @@ export function AboutPage() {
           <div id="mision-vision" className="grid gap-5 sm:grid-cols-2">
             <article className="rounded-[16px] border border-white/10 bg-[#1d1f24] p-6 sm:p-7">
               <div className="flex items-center gap-2.5">
-                <Target className="h-5 w-5 text-red-400" aria-hidden="true" />
+                <Target className="h-5 w-5 text-red-600" aria-hidden="true" />
                 <h2 className="text-base font-extrabold uppercase tracking-wider text-white">
                   Misión
                 </h2>
@@ -80,7 +80,7 @@ export function AboutPage() {
 
             <article className="rounded-[16px] border border-white/10 bg-[#1d1f24] p-6 sm:p-7">
               <div className="flex items-center gap-2.5">
-                <Layers className="h-5 w-5 text-red-400" aria-hidden="true" />
+                <Layers className="h-5 w-5 text-red-600" aria-hidden="true" />
                 <h2 className="text-base font-extrabold uppercase tracking-wider text-white">
                   Visión
                 </h2>
@@ -114,7 +114,7 @@ export function AboutPage() {
               return (
                 <article key={val.id} className="rounded-[16px] border border-white/10 bg-[#1d1f24] p-6">
                   <div className="flex items-center gap-2.5">
-                    <Icon className="h-5 w-5 shrink-0 text-red-400" aria-hidden="true" />
+                    <Icon className="h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
                     <h3 className="text-base font-extrabold text-white">{val.title}</h3>
                   </div>
                   <p className="mt-3 text-[13px] leading-relaxed text-zinc-300">{val.description}</p>

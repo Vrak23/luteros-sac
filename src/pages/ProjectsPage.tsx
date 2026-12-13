@@ -117,13 +117,13 @@ export function ProjectsPage() {
             </div>
 
             <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-5">
-              <span className="inline-block w-fit rounded-full bg-red-600 px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-white">
+              <span className="font-helvetica inline-block w-fit rounded-full bg-red-600 px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-white">
                 {SAN_LUIS_PROJECT.badge}
               </span>
               <h2 className="mt-3 text-3xl font-extrabold text-white">
                 {SAN_LUIS_PROJECT.title}
               </h2>
-              <p className="mt-1 text-[13px] font-bold text-red-400">
+              <p className="mt-1 text-[13px] font-bold text-red-600">
                 {SAN_LUIS_PROJECT.subtitle}
               </p>
               <p className="mt-3.5 text-sm leading-relaxed text-zinc-300">
@@ -133,7 +133,7 @@ export function ProjectsPage() {
               <ul className="mt-5 space-y-2">
                 {SAN_LUIS_PROJECT.deliverables.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm font-medium text-zinc-200">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -256,9 +256,9 @@ export function ProjectsPage() {
 
                 <div className="absolute bottom-5 left-5 right-5 z-[1] rounded-[12px] border border-white/15 bg-[#16171a]/92 px-4 py-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md">
                   <h3 className="text-base font-extrabold text-white">{item.title}</h3>
-                  <p className="mt-1 inline-flex items-center gap-2 text-[13px] font-semibold text-zinc-300 transition-colors group-hover:text-red-400">
+                  <p className="mt-1 inline-flex items-center gap-2 text-[13px] font-semibold text-zinc-300 transition-colors group-hover:text-red-600">
                     <span>{item.location} · Cotizar similar</span>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
                   </p>
                 </div>
               </Link>

@@ -10,6 +10,14 @@
 }
 
 @font-face {
+  font-family: "HelveticaLocal";
+  src: url("./assets/fonts/Helvetica-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Montserrat";
   src: url("./assets/fonts/Montserrat-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -27,7 +35,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("./assets/fonts/Montserrat-SemiBold.ttf") format("truetype");
+  src: url("./assets/fonts/Montserrat-SemiBold.otf") format("opentype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -43,7 +51,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("./assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+  src: url("./assets/fonts/Montserrat-ExtraBold.otf") format("opentype");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -51,7 +59,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("./assets/fonts/Montserrat-Black.ttf") format("truetype");
+  src: url("./assets/fonts/Montserrat-Black.otf") format("opentype");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
@@ -60,6 +68,7 @@
 @theme {
   --font-sans: "Montserrat", sans-serif;
   --font-display: "Anton", "Montserrat", sans-serif;
+  --font-helvetica: "HelveticaLocal", "Montserrat", sans-serif;
   --color-brand-red: #dc2626;
   --color-hero-bg: #16171a;
   --color-hero-surface: #1d1f24;
@@ -108,6 +117,10 @@ li {
 .font-anton {
   font-family: "Anton", "Montserrat", sans-serif;
   letter-spacing: 0.02em;
+}
+
+.font-helvetica {
+  font-family: "HelveticaLocal", "Montserrat", sans-serif;
 }
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {

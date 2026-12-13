@@ -73,9 +73,9 @@ export function Navbar() {
           <div className="flex items-center justify-end gap-3 sm:gap-5">
             <a
               href={`tel:+${COMPANY_INFO.phoneIntl}`}
-              className="hidden min-h-11 items-center gap-1.5 text-[13px] font-bold text-white transition-colors hover:text-red-400 md:inline-flex"
+              className="hidden min-h-11 items-center gap-1.5 text-[13px] font-bold text-white transition-colors hover:text-red-600 md:inline-flex"
             >
-              <Phone className="h-4 w-4 text-red-400" aria-hidden="true" />
+              <Phone className="h-4 w-4 text-red-600" aria-hidden="true" />
               <span>{COMPANY_INFO.phoneDisplay}</span>
             </a>
 
@@ -112,7 +112,7 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `flex min-h-12 items-center rounded-xl px-4 text-sm font-bold ${
                     isActive
-                      ? 'bg-red-600/20 text-red-300'
+                      ? 'bg-red-600/20 text-red-600'
                       : 'text-zinc-200 hover:bg-white/5 hover:text-white'
                   }`
                 }
@@ -125,7 +125,7 @@ export function Navbar() {
             href={`tel:+${COMPANY_INFO.phoneIntl}`}
             className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 text-sm font-bold text-white"
           >
-            <Phone className="h-4 w-4 text-red-400" aria-hidden="true" />
+            <Phone className="h-4 w-4 text-red-600" aria-hidden="true" />
             <span>Llamar {COMPANY_INFO.phoneDisplay}</span>
           </a>
         </div>

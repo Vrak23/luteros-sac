@@ -250,7 +250,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
     >
       <div className={embedded ? 'text-left' : 'text-center'}>
         <h2 id="contact-form-title" className="text-2xl font-extrabold text-white sm:text-3xl">
-          Solicita la cotización de <span className="text-red-500">tu proyecto</span>
+          Solicita la cotización de <span className="text-red-600">tu proyecto</span>
         </h2>
         <p className="mt-2 text-sm text-zinc-300">
           Coordinamos visita técnica y propuesta 3D al{' '}
@@ -261,7 +261,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
       <div className="mt-7 space-y-4">
         <div>
           <label htmlFor="quote-name" className="mb-1.5 block text-sm font-bold text-zinc-200">
-            Nombre completo o empresa <span className="text-red-400" aria-hidden="true">*</span>
+            Nombre completo o empresa <span className="text-red-600" aria-hidden="true">*</span>
           </label>
           <input
             ref={nameRef}
@@ -283,7 +283,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
             className="field-control min-h-12 w-full rounded-xl border border-white/15 bg-[#121316] px-4 py-3 text-base text-white placeholder:text-zinc-400"
           />
           {errors.fullName && (
-            <p id="quote-name-error" className="mt-1.5 text-xs font-semibold text-red-400">
+            <p id="quote-name-error" className="mt-1.5 text-xs font-semibold text-red-600">
               {errors.fullName}
             </p>
           )}
@@ -291,7 +291,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
 
         <div>
           <label htmlFor="quote-phone" className="mb-1.5 block text-sm font-bold text-zinc-200">
-            Celular / WhatsApp <span className="text-red-400" aria-hidden="true">*</span>
+            Celular / WhatsApp <span className="text-red-600" aria-hidden="true">*</span>
           </label>
           <input
             ref={phoneRef}
@@ -314,7 +314,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
             className="field-control min-h-12 w-full rounded-xl border border-white/15 bg-[#121316] px-4 py-3 text-base text-white placeholder:text-zinc-400"
           />
           {errors.phone && (
-            <p id="quote-phone-error" className="mt-1.5 text-xs font-semibold text-red-400">
+            <p id="quote-phone-error" className="mt-1.5 text-xs font-semibold text-red-600">
               {errors.phone}
             </p>
           )}
@@ -353,7 +353,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
 
         <div>
           <label htmlFor="quote-district" className="mb-1.5 block text-sm font-bold text-zinc-200">
-            Distrito o ciudad <span className="text-red-400" aria-hidden="true">*</span>
+            Distrito o ciudad <span className="text-red-600" aria-hidden="true">*</span>
           </label>
           <select
             ref={districtRef}
@@ -382,7 +382,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
             ))}
           </select>
           {errors.district && (
-            <p id="quote-district-error" className="mt-1.5 text-xs font-semibold text-red-400">
+            <p id="quote-district-error" className="mt-1.5 text-xs font-semibold text-red-600">
               {errors.district}
             </p>
           )}
@@ -391,7 +391,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
         {needsCustomCity && (
           <div>
             <label htmlFor="quote-custom-city" className="mb-1.5 block text-sm font-bold text-zinc-200">
-              Ciudad o distrito específico <span className="text-red-400" aria-hidden="true">*</span>
+              Ciudad o distrito específico <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               ref={customCityRef}
@@ -411,7 +411,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
               className="field-control min-h-12 w-full rounded-xl border border-white/15 bg-[#121316] px-4 py-3 text-base text-white placeholder:text-zinc-400"
             />
             {errors.customCity && (
-              <p id="quote-custom-city-error" className="mt-1.5 text-xs font-semibold text-red-400">
+              <p id="quote-custom-city-error" className="mt-1.5 text-xs font-semibold text-red-600">
                 {errors.customCity}
               </p>
             )}
@@ -422,7 +422,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <label htmlFor="quote-message" className="text-sm font-bold text-zinc-200">
               Medidas aproximadas o detalles{' '}
-              {!noMeasuresYet && <span className="text-red-400" aria-hidden="true">*</span>}
+              {!noMeasuresYet && <span className="text-red-600" aria-hidden="true">*</span>}
             </label>
 
             <button
@@ -446,7 +446,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
                   : 'border-white/15 bg-[#121316] text-zinc-300 hover:border-white/35'
               }`}
             >
-              <Ruler className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+              <Ruler className="h-3.5 w-3.5 text-red-600" aria-hidden="true" />
               <span>Aún no tengo medidas exactas</span>
             </button>
           </div>
@@ -474,7 +474,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
             className="field-control w-full rounded-xl border border-white/15 bg-[#121316] px-4 py-3 text-base text-white placeholder:text-zinc-400"
           />
           {errors.message && (
-            <p id="quote-message-error" className="mt-1.5 text-xs font-semibold text-red-400">
+            <p id="quote-message-error" className="mt-1.5 text-xs font-semibold text-red-600">
               {errors.message}
             </p>
           )}
@@ -494,14 +494,14 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
           onClick={handleEmailFallback}
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-[#121316] px-6 py-3 text-sm font-bold text-white transition-[border-color,background-color,transform] duration-150 ease-out hover:border-red-500 active:scale-[0.97]"
         >
-          <Send className="h-4 w-4 text-red-400" aria-hidden="true" />
+          <Send className="h-4 w-4 text-red-600" aria-hidden="true" />
           <span>Enviar por Correo</span>
         </button>
       </div>
 
       <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[13px] font-medium text-zinc-300">
         <span className="inline-flex items-center gap-1.5">
-          <ShieldCheck className="h-4 w-4 text-red-400" aria-hidden="true" />
+          <ShieldCheck className="h-4 w-4 text-red-600" aria-hidden="true" />
           <span>Presupuesto bajo Política Libro Abierto</span>
         </span>
         <span className="text-zinc-500" aria-hidden="true">·</span>

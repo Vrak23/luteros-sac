@@ -24,10 +24,10 @@ export function HomePage() {
             </h2>
             <Link
               to="/servicios"
-              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-zinc-200 transition-colors hover:text-red-400"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-zinc-200 transition-colors hover:text-red-600"
             >
               <span>Ver todas las especialidades</span>
-              <ArrowRight className="h-4 w-4 text-red-400" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-red-600" aria-hidden="true" />
             </Link>
           </div>
 
@@ -47,10 +47,10 @@ export function HomePage() {
                   />
                 </div>
                 <div className="flex flex-1 items-center justify-between gap-2 px-4 py-4">
-                  <span className="text-sm font-bold leading-snug text-zinc-100 transition-colors group-hover:text-red-400">
+                  <span className="text-sm font-bold leading-snug text-zinc-100 transition-colors group-hover:text-red-600">
                     {cat.name}
                   </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
                 </div>
               </Link>
             ))}
@@ -72,14 +72,14 @@ export function HomePage() {
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-base font-extrabold text-white transition-colors group-hover:text-red-400">
+                  <p className="text-base font-extrabold text-white transition-colors group-hover:text-red-600">
                     {cat.name}
                   </p>
                   <p className="mt-1 line-clamp-2 text-[13px] leading-snug text-zinc-300">
                     {cat.description}
                   </p>
                 </div>
-                <ArrowUpRight className="mr-2 h-5 w-5 shrink-0 text-red-400" aria-hidden="true" />
+                <ArrowUpRight className="mr-2 h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
               </Link>
             ))}
           </div>
@@ -95,10 +95,10 @@ export function HomePage() {
             </h2>
             <Link
               to="/proyectos"
-              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-zinc-200 transition-colors hover:text-red-400"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-zinc-200 transition-colors hover:text-red-600"
             >
               <span>Ver obras instaladas</span>
-              <ArrowRight className="h-4 w-4 text-red-400" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-red-600" aria-hidden="true" />
             </Link>
           </div>
 
@@ -161,7 +161,7 @@ export function HomePage() {
                     {item.specs.join(' · ')}
                   </p>
 
-                  <p className="mt-1.5 text-[13px] font-bold text-red-300">{item.modality}</p>
+                  <p className="font-helvetica mt-1.5 text-[13px] font-bold text-red-600">{item.modality}</p>
 
                   <div className="mt-auto pt-4">
                     <button
@@ -214,9 +214,9 @@ export function HomePage() {
                 />
                 <div className="absolute bottom-5 left-5 z-[1] max-w-[calc(100%-40px)] rounded-[12px] border border-white/15 bg-[#16171a]/92 px-5 py-4 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md">
                   <h3 className="text-xl font-extrabold text-white">{room.title}</h3>
-                  <p className="mt-0.5 inline-flex items-center gap-2 text-sm font-medium text-zinc-300 transition-colors group-hover:text-red-400">
+                  <p className="mt-0.5 inline-flex items-center gap-2 text-sm font-medium text-zinc-300 transition-colors group-hover:text-red-600">
                     <span>{room.subtitle}</span>
-                    <ArrowRight className="h-4 w-4 text-red-400" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 text-red-600" aria-hidden="true" />
                   </p>
                 </div>
               </Link>

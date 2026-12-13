@@ -1,5 +1,4 @@
-﻿import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Layers, Ruler } from 'lucide-react';
+﻿import { ArrowLeft, ArrowRight, Check, Layers, Ruler } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { CATEGORIES, FEATURED_SOLUTIONS } from '../data/luterosData';
 
@@ -35,8 +34,6 @@ export function ServicesPage() {
     ? CATEGORIES.find((c) => c.id === paramCat) ?? null
     : null;
 
-  const [showRealExecution, setShowRealExecution] = useState(false);
-
   const render3dImg = CATEGORIES[4].image;
   const realInstalledImg = FEATURED_SOLUTIONS[2].variants[0].image;
 
@@ -53,9 +50,9 @@ export function ServicesPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <Link
                 to="/servicios"
-                className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-zinc-200 transition-colors hover:text-red-400"
+                className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-zinc-200 transition-colors hover:text-red-600"
               >
-                <ArrowLeft className="h-4 w-4 text-red-400" aria-hidden="true" />
+                <ArrowLeft className="h-4 w-4 text-red-600" aria-hidden="true" />
                 <span>Todas las categorías de productos</span>
               </Link>
               <span className="text-[13px] font-semibold text-zinc-400">
@@ -99,12 +96,12 @@ export function ServicesPage() {
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(90deg, rgba(18,19,22,0.92) 0%, rgba(18,19,22,0.72) 45%, rgba(18,19,22,0.22) 100%), linear-gradient(180deg, rgba(18,19,22,0.18) 0%, rgba(18,19,22,0.82) 100%)',
+                  'linear-gradient(90deg, rgba(18,19,22,0.72) 0%, rgba(18,19,22,0.48) 38%, rgba(18,19,22,0.12) 64%, transparent 82%)',
               }}
               aria-hidden="true"
             />
-            <div className="relative z-[1] mx-auto flex min-h-[clamp(280px,42svh,440px)] max-w-7xl flex-col justify-end px-4 py-10 sm:px-6 lg:px-8">
-              <span className="inline-block w-fit rounded-full bg-red-600 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+            <div className="relative z-[1] mx-auto flex min-h-[clamp(280px,42svh,440px)] max-w-7xl flex-col justify-center px-4 py-10 sm:px-6 lg:px-8">
+              <span className="font-helvetica inline-block w-fit rounded-full bg-red-600 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
                 {selectedCategory.tag}
               </span>
               <h1 className="mt-3 max-w-3xl text-3xl font-black tracking-tight text-white sm:text-5xl">
@@ -157,7 +154,7 @@ export function ServicesPage() {
                         loading="lazy"
                         className="block h-full w-full object-cover"
                       />
-                      <span className="absolute left-3 top-3 rounded-[6px] bg-[#16171a]/88 px-2.5 py-1 text-xs font-bold tracking-wider text-zinc-200 backdrop-blur-xs">
+                      <span className="font-anton absolute left-3 top-3 rounded-[6px] bg-[#16171a]/88 px-2.5 py-1 text-sm tracking-wider text-zinc-200 backdrop-blur-xs">
                         {item.code}
                       </span>
                     </div>
@@ -165,16 +162,16 @@ export function ServicesPage() {
                     /* Prepared architectural slot ready for real product photo upload */
                     <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-white/10 bg-[#121316] p-5">
                       <div className="flex items-center justify-between">
-                        <span className="rounded-[6px] border border-white/15 bg-[#1d1f24] px-2.5 py-1 text-xs font-bold tracking-wider text-white">
+                        <span className="font-anton rounded-[6px] border border-white/15 bg-[#1d1f24] px-2.5 py-1 text-sm tracking-wider text-white">
                           {item.code}
                         </span>
                         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-400">
-                          <Ruler className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+                          <Ruler className="h-3.5 w-3.5 text-red-600" aria-hidden="true" />
                           <span>{item.dimensionsHint}</span>
                         </span>
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-red-400">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-red-600">
                           Diseño a medida LUTEROS
                         </p>
                         <p className="mt-1 text-sm font-bold text-zinc-200">
@@ -238,7 +235,7 @@ export function ServicesPage() {
                       key={deliv}
                       className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#1d1f24] p-3.5 text-sm font-medium text-zinc-200"
                     >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
                       <span>{deliv}</span>
                     </li>
                   ))}
@@ -286,18 +283,18 @@ export function ServicesPage() {
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    'linear-gradient(90deg, rgba(16,17,20,0.92) 0%, rgba(16,17,20,0.68) 42%, rgba(16,17,20,0.18) 100%), linear-gradient(180deg, rgba(16,17,20,0.12) 0%, rgba(16,17,20,0.78) 100%)',
+                    'linear-gradient(90deg, rgba(16,17,20,0.72) 0%, rgba(16,17,20,0.48) 38%, rgba(16,17,20,0.12) 64%, transparent 82%)',
                 }}
                 aria-hidden="true"
               />
 
-              <div className="relative z-[1] mx-auto flex min-h-[320px] max-w-7xl flex-col justify-end px-4 py-9 sm:min-h-[420px] sm:px-6 sm:py-12 lg:min-h-[500px] lg:px-8 lg:py-14">
+              <div className="relative z-[1] mx-auto flex min-h-[320px] max-w-7xl flex-col justify-center px-4 py-9 sm:min-h-[420px] sm:px-6 sm:py-12 lg:min-h-[500px] lg:px-8 lg:py-14">
                 <div className="max-w-2xl">
-                  <span className="inline-block rounded-full bg-red-600 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                  <span className="font-helvetica inline-block rounded-full bg-red-600 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
                     {cat.tag}
                   </span>
 
-                  <h2 className="mt-3 text-3xl font-black tracking-tight text-white transition-colors duration-150 group-hover:text-red-400 sm:text-4xl lg:text-5xl">
+                  <h2 className="mt-3 text-3xl font-black tracking-tight text-white transition-colors duration-150 group-hover:text-red-600 sm:text-4xl lg:text-5xl">
                     {cat.name}
                   </h2>
 
@@ -316,85 +313,130 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <section id="proceso" className="border-t border-white/10 bg-[#121316] py-16">
+      <section id="proceso" className="border-t border-white/10 bg-[#121316] py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[16px] border border-white/10 bg-[#1d1f24]">
-                <img
-                  key={showRealExecution ? 'real' : '3d'}
-                  src={showRealExecution ? realInstalledImg : render3dImg}
-                  alt={
-                    showRealExecution
-                      ? 'Dormitorio real fabricado e instalado por LUTEROS S.A.C.'
-                      : 'Diseño 3D previo a la fabricación'
-                  }
-                  loading="lazy"
-                  className="img-settle block aspect-[4/3] w-full object-cover"
-                />
-                <div className="flex items-center justify-between border-t border-white/10 px-4 py-3 text-[13px] font-semibold text-zinc-200">
-                  <span>
-                    {showRealExecution
-                      ? 'Dormitorio instalado en obra'
-                      : 'Propuesta 3D validada con el cliente'}
+          {/* Centered top header */}
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+              ¿Cómo desarrollamos tu proyecto?
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+              En LUTEROS S.A.C. no trabajamos con medidas estándar: validamos el diseño digital 3D contigo antes de fabricar e instalar en obra.
+            </p>
+          </div>
+
+          {/* Proposal 3: Dominant 70/30 staggered visual showcase + clean vertical steps */}
+          <div className="mt-12 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left visual stage (~67% width): chronological 1 -> 2 on mobile, staggered 3D + Real on sm+ */}
+            <div className="relative flex flex-col-reverse gap-4 sm:block lg:col-span-8">
+              {/* Visual bridge connecting 3D validation to real execution on sm+ */}
+              <div
+                className="pointer-events-none absolute left-3 top-28 z-[1] hidden w-[25%] flex-col gap-1.5 sm:flex lg:top-36"
+                aria-hidden="true"
+              >
+                <span className="text-xs font-semibold tracking-wide text-zinc-300">
+                  Validación a realidad
+                </span>
+                <svg
+                  viewBox="0 0 160 72"
+                  className="h-16 w-full overflow-visible"
+                  fill="none"
+                >
+                  <path
+                    d="M 22 66 L 22 22 Q 22 10 34 10 L 148 10"
+                    stroke="#dc2626"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M 142 5 L 150 10 L 142 15"
+                    stroke="#dc2626"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="22" cy="66" r="4" fill="#dc2626" />
+                </svg>
+              </div>
+
+              {/* Primary large frame: Real installed execution */}
+              <div className="relative z-[1] ml-auto w-full overflow-hidden rounded-[18px] border border-white/15 bg-[#1d1f24] shadow-[0_22px_50px_rgba(0,0,0,0.45)] sm:w-[70%]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#111215] sm:aspect-[5/4]">
+                  <img
+                    src={realInstalledImg}
+                    alt="Dormitorio real fabricado e instalado por LUTEROS S.A.C."
+                    loading="lazy"
+                    className="block h-full w-full object-cover object-[center_20%]"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#121316]/88 via-[#121316]/35 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <span className="font-helvetica absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full bg-red-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md sm:left-4 sm:top-4">
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>2. Instalación real</span>
                   </span>
-                  <span className="text-red-400">
-                    {showRealExecution ? 'Paso 2 · Real' : 'Paso 1 · 3D'}
-                  </span>
+                  <p className="absolute bottom-3.5 right-4 text-xs font-semibold text-zinc-100 sm:text-[13px]">
+                    Proyecto terminado e instalado en obra
+                  </p>
                 </div>
               </div>
 
-              <div className="mt-4 flex justify-center">
-                <div className="inline-flex rounded-full border border-white/15 bg-[#1d1f24] p-1">
-                  <button
-                    type="button"
-                    onClick={() => setShowRealExecution(false)}
-                    aria-pressed={!showRealExecution}
-                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
-                      !showRealExecution
-                        ? 'bg-white text-[#111111]'
-                        : 'text-zinc-300 hover:text-white'
-                    }`}
-                  >
-                    <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>1. Diseño 3D</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowRealExecution(true)}
-                    aria-pressed={showRealExecution}
-                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
-                      showRealExecution
-                        ? 'bg-red-600 text-white'
-                        : 'text-zinc-300 hover:text-white'
-                    }`}
-                  >
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>2. Instalación real</span>
-                  </button>
+              {/* Secondary overlapping frame: 3D design render */}
+              <div className="relative z-[2] w-full rounded-[18px] border border-white/15 bg-[#121316] p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.72)] sm:-mt-32 sm:w-[54%] lg:-mt-36">
+                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[13px] bg-[#1d1f24]">
+                  <img
+                    src={render3dImg}
+                    alt="Diseño 3D previo a la fabricación"
+                    loading="lazy"
+                    className="block h-full w-full object-cover object-center"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#121316]/88 via-[#121316]/40 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <span className="font-helvetica absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-red-500/60 bg-[#121316]/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-xs">
+                    <Layers className="h-3.5 w-3.5 text-red-500" aria-hidden="true" />
+                    <span>1. Diseño 3D previo</span>
+                  </span>
+                  <p className="absolute bottom-3 left-3.5 text-xs font-semibold text-zinc-100">
+                    Propuesta 3D validada con el cliente
+                  </p>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                Cómo desarrollamos tu proyecto
-              </h2>
-              <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-zinc-300">
-                En LUTEROS S.A.C. no trabajamos con medidas estándar: validamos el concepto en 3D y ejecutamos la fabricación e instalación completa.
-              </p>
-
-              <div className="mt-7 grid gap-4 sm:grid-cols-2">
+            {/* Right process column (~33% width): clean vertical list + CTA */}
+            <div className="lg:col-span-4">
+              <div className="divide-y divide-white/10">
                 {PROCESS_PILLARS.map((step) => (
-                  <article
-                    key={step.num}
-                    className="rounded-[14px] border border-white/10 bg-[#1d1f24] px-4 py-4"
-                  >
-                    <span className="font-anton text-2xl leading-none text-red-400">{step.num}</span>
-                    <h3 className="mt-1.5 text-sm font-extrabold text-white">{step.title}</h3>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-zinc-300">{step.text}</p>
+                  <article key={step.num} className="flex items-start gap-4 py-4 first:pt-0">
+                    <span className="font-anton w-9 shrink-0 pt-0.5 text-2xl leading-none text-red-600">
+                      {step.num}
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-extrabold text-white sm:text-[15px]">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1 text-[13px] leading-relaxed text-zinc-300">
+                        {step.text}
+                      </p>
+                    </div>
                   </article>
                 ))}
+              </div>
+
+              <div className="mt-6">
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigate('/cotizar', { state: { service: 'Diseños Personalizados 3D' } })
+                  }
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-bold text-white transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-[#111111] active:scale-[0.97] sm:w-auto"
+                >
+                  <span>Cotizar con diseño 3D</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>

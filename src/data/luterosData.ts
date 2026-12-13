@@ -48,8 +48,10 @@ export const COMPANY_INFO = {
 export interface HeroData {
   eyebrow: string;
   titleLine1: string;
+  titleLine1Accent: string;
   titleHighlight: string;
   description: string;
+  features: readonly string[];
   primaryCta: string;
   primaryHref: string;
   secondaryCta: string;
@@ -58,11 +60,17 @@ export interface HeroData {
 }
 
 export const HERO_DATA: HeroData = {
-  eyebrow: 'Fabricación directa · Libro Abierto · Lima y Perú',
-  titleLine1: 'Muebles a medida',
-  titleHighlight: 'y remodelación en Perú.',
+  eyebrow: 'Sistema integral · Diseño y fabricación',
+  titleLine1: 'DISEÑAMOS',
+  titleLine1Accent: 'EN 3D.',
+  titleHighlight: 'FABRICAMOS A MEDIDA.',
   description:
     'Cocinas, closets, dormitorios y oficinas con diseño 3D previo, fabricados en nuestro taller e instalados listos para usar.',
+  features: [
+    'Cocinas, closets, dormitorios y oficinas',
+    'Levantamiento de medidas y render 3D previo',
+    'Instalación propia con garantía en obra',
+  ],
   primaryCta: 'Cotizar proyecto',
   primaryHref: '/cotizar',
   secondaryCta: 'Ver especialidades',
