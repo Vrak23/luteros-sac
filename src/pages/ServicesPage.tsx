@@ -4,9 +4,41 @@ import { ProjectProcessSection } from '../components/ProjectProcessSection';
 import { Reveal } from '../components/Reveal';
 import { CATEGORIES } from '../data/luterosData';
 
+const IS_CATEGORIES_AVAILABLE = false;
+
 export function ServicesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
+
+  if (!IS_CATEGORIES_AVAILABLE) {
+    return (
+      <section className="mx-auto flex min-h-[70svh] max-w-2xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
+        <span className="inline-flex items-center border border-red-600/40 bg-red-600/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-red-500">
+          Próximamente
+        </span>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          Sección de Categorías en actualización
+        </h1>
+        <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
+          Esta sección aún no está disponible. Estamos actualizando nuestro catálogo de categorías y especialidades.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/"
+            className="inline-flex min-h-11 items-center rounded-none bg-red-600 px-6 py-2.5 text-sm font-bold text-white transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-[#111111] active:scale-[0.97]"
+          >
+            Volver al inicio
+          </Link>
+          <Link
+            to="/cotizar"
+            className="inline-flex min-h-11 items-center rounded-none border border-white/25 px-6 py-2.5 text-sm font-bold text-white transition-[border-color,background-color,transform] duration-150 ease-out hover:border-white hover:bg-white/10 active:scale-[0.97]"
+          >
+            Cotizar proyecto
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   const paramCat = searchParams.get('cat');
   const selectedCategory = paramCat
