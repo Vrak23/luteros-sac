@@ -20,6 +20,7 @@ import sanluisOrganizador from '../assets/images/sanluis-organizador.webp';
 import mockupEquipoReunion from '../assets/images/mockup-equipo-reunion.webp';
 import mockupEdificio from '../assets/images/mockup-edificio.webp';
 import mockupRecepcionNegra from '../assets/images/mockup-recepcion-negra.webp';
+import heroRecepcionLuteros from '../assets/images/hero-recepcion-luteros.webp';
 import mockupMuroCorporativo from '../assets/images/mockup-muro-corporativo.webp';
 import mockupSupervisor from '../assets/images/mockup-supervisor.webp';
 import mockupCascoObra from '../assets/images/mockup-casco-obra.webp';
@@ -397,79 +398,6 @@ export const CATEGORIES: CategoryCard[] = [
     ],
   },
   {
-    id: 'cat-diseno3d',
-    name: 'Diseños Personalizados 3D',
-    tag: 'Concepto Previo',
-    image: dormitorio3d,
-    bannerImage: bannerDiseno3d,
-    description:
-      'No trabajamos con muebles genéricos. Validamos contigo la propuesta 3D, colores y medidas exactas antes de pasar a fabricación.',
-    deliverables: [
-      'Análisis del espacio y rutina del cliente',
-      'Estilo moderno, minimalista, hotelero o residencial',
-      'Selección guiada de materiales y acabados',
-      'Presentación visual 3D antes de fabricar',
-    ],
-    catalogItems: [
-      {
-        id: '3d-modelado-ambiente',
-        code: '3D-01',
-        name: 'Modelado 3D a Escala del Ambiente',
-        summary: 'Levantamiento milimétrico en obra trasladado a modelo 3D real respetando puntos de agua, luz y vigas.',
-        dimensionsHint: '1 ambiente o vivienda',
-        specs: ['Medidas reales', 'Ergonomía validada', 'Vistas interiores'],
-        image: dormitorio3d,
-        imageAlt: 'Modelo 3D de dormitorio con muebles a medida previo a fabricación',
-      },
-      {
-        id: '3d-asesoria-materiales',
-        code: '3D-02',
-        name: 'Asesoría de Texturas, Colores y Tableros',
-        summary: 'Combinamos muestras físicas de melamina, granito, cuarzo y herrajes directamente en tu iluminación real.',
-        dimensionsHint: 'Muestrario en visita',
-        specs: ['Muestras reales', 'Contraste cromático', 'Proveedores líderes'],
-        image: disenoConcepto,
-        imageAlt: 'Revisión de propuesta de diseño interior y acabados con cliente',
-      },
-      {
-        id: '3d-renders-iluminacion',
-        code: '3D-03',
-        name: 'Renders Fotorrealistas con Iluminación',
-        summary: 'Visualiza cómo lucen las tiras LED, sombras y reflejos antes de cortar una sola plancha en taller.',
-        dimensionsHint: 'Previo a fabricación',
-        specs: ['Iluminación real', 'Aprobación visual', 'Cero sorpresas'],
-        // TODO: reemplazar image con render 3D fotorrealista de cocina/oficina
-      },
-      {
-        id: '3d-despiece-tecnico',
-        code: '3D-04',
-        name: 'Planos Constructivos y Puntos Técnicos',
-        summary: 'Entregamos esquema claro de ubicación de tomacorrientes, desagües y luminarias para coordinación en obra.',
-        dimensionsHint: 'Plano técnico PDF',
-        specs: ['Puntos eléctricos', 'Puntos sanitarios', 'Cotas exactas'],
-        // TODO: reemplazar image con muestra de plano técnico constructivo
-      },
-      {
-        id: '3d-optimizacion-espacios',
-        code: '3D-05',
-        name: 'Propuesta de Optimización para Espacios Reducidos',
-        summary: 'Soluciones de almacenamiento vertical, módulos abatibles y herrajes ocultos para ganar espacio útil.',
-        dimensionsHint: 'Departamentos / Estudios',
-        specs: ['Doble función', 'Módulos altos', 'Circulación libre'],
-        // TODO: reemplazar image con comparativa 3D de optimización
-      },
-      {
-        id: '3d-presupuesto-abierto',
-        code: '3D-06',
-        name: 'Presupuesto Desglosado “Libro Abierto”',
-        summary: 'Cada propuesta 3D se acompaña de detalle claro de materiales, herrajes, plazos y costos transparentes.',
-        dimensionsHint: 'Incluido al cotizar',
-        specs: ['Transparencia total', 'Partidas claras', 'Sin costos ocultos'],
-        // TODO: reemplazar image con visual de ficha técnica Libro Abierto
-      },
-    ],
-  },
-  {
     id: 'cat-taller',
     name: 'Carpintería y Fabricación',
     tag: 'Taller Propio',
@@ -541,6 +469,79 @@ export const CATEGORIES: CategoryCard[] = [
         dimensionsHint: 'Al cierre de obra',
         specs: ['Regulación final', 'Prueba de carga', 'Garantía directa'],
         // TODO: reemplazar image con foto real de entrega final
+      },
+    ],
+  },
+  {
+    id: 'cat-diseno3d',
+    name: 'Diseños Personalizados 3D',
+    tag: 'Concepto Previo',
+    image: dormitorio3d,
+    bannerImage: bannerDiseno3d,
+    description:
+      'No trabajamos con muebles genéricos. Validamos contigo la propuesta 3D, colores y medidas exactas antes de pasar a fabricación.',
+    deliverables: [
+      'Análisis del espacio y rutina del cliente',
+      'Estilo moderno, minimalista, hotelero o residencial',
+      'Selección guiada de materiales y acabados',
+      'Presentación visual 3D antes de fabricar',
+    ],
+    catalogItems: [
+      {
+        id: '3d-modelado-ambiente',
+        code: '3D-01',
+        name: 'Modelado 3D a Escala del Ambiente',
+        summary: 'Levantamiento milimétrico en obra trasladado a modelo 3D real respetando puntos de agua, luz y vigas.',
+        dimensionsHint: '1 ambiente o vivienda',
+        specs: ['Medidas reales', 'Ergonomía validada', 'Vistas interiores'],
+        image: dormitorio3d,
+        imageAlt: 'Modelo 3D de dormitorio con muebles a medida previo a fabricación',
+      },
+      {
+        id: '3d-asesoria-materiales',
+        code: '3D-02',
+        name: 'Asesoría de Texturas, Colores y Tableros',
+        summary: 'Combinamos muestras físicas de melamina, granito, cuarzo y herrajes directamente en tu iluminación real.',
+        dimensionsHint: 'Muestrario en visita',
+        specs: ['Muestras reales', 'Contraste cromático', 'Proveedores líderes'],
+        image: disenoConcepto,
+        imageAlt: 'Revisión de propuesta de diseño interior y acabados con cliente',
+      },
+      {
+        id: '3d-renders-iluminacion',
+        code: '3D-03',
+        name: 'Renders Fotorrealistas con Iluminación',
+        summary: 'Visualiza cómo lucen las tiras LED, sombras y reflejos antes de cortar una sola plancha en taller.',
+        dimensionsHint: 'Previo a fabricación',
+        specs: ['Iluminación real', 'Aprobación visual', 'Cero sorpresas'],
+        // TODO: reemplazar image con render 3D fotorrealista de cocina/oficina
+      },
+      {
+        id: '3d-despiece-tecnico',
+        code: '3D-04',
+        name: 'Planos Constructivos y Puntos Técnicos',
+        summary: 'Entregamos esquema claro de ubicación de tomacorrientes, desagües y luminarias para coordinación en obra.',
+        dimensionsHint: 'Plano técnico PDF',
+        specs: ['Puntos eléctricos', 'Puntos sanitarios', 'Cotas exactas'],
+        // TODO: reemplazar image con muestra de plano técnico constructivo
+      },
+      {
+        id: '3d-optimizacion-espacios',
+        code: '3D-05',
+        name: 'Propuesta de Optimización para Espacios Reducidos',
+        summary: 'Soluciones de almacenamiento vertical, módulos abatibles y herrajes ocultos para ganar espacio útil.',
+        dimensionsHint: 'Departamentos / Estudios',
+        specs: ['Doble función', 'Módulos altos', 'Circulación libre'],
+        // TODO: reemplazar image con comparativa 3D de optimización
+      },
+      {
+        id: '3d-presupuesto-abierto',
+        code: '3D-06',
+        name: 'Presupuesto Desglosado “Libro Abierto”',
+        summary: 'Cada propuesta 3D se acompaña de detalle claro de materiales, herrajes, plazos y costos transparentes.',
+        dimensionsHint: 'Incluido al cotizar',
+        specs: ['Transparencia total', 'Partidas claras', 'Sin costos ocultos'],
+        // TODO: reemplazar image con visual de ficha técnica Libro Abierto
       },
     ],
   },
@@ -713,6 +714,8 @@ export const BRAND_PHOTOS = {
   building: mockupEdificio,
   hardhat: mockupCascoObra,
   corporateWall: mockupMuroCorporativo,
+  blackReception: mockupRecepcionNegra,
+  receptionBackdrop: heroRecepcionLuteros,
 };
 
 export const QUOTE_DISTRICTS = [

@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Globe, Mail, MapPin, Minus, Phone, Plus } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { ContactSection } from '../components/ContactSection';
-import { BRAND_PHOTOS, COMPANY_INFO, FAQS } from '../data/luterosData';
+import { Reveal } from '../components/Reveal';
+import { COMPANY_INFO, FAQS } from '../data/luterosData';
 
 export function QuotePage() {
   const location = useLocation();
@@ -25,22 +26,22 @@ export function QuotePage() {
       <section className="bg-[#16171a] py-14 lg:py-16">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* Quote form leads first on mobile (<lg) so users reach the primary conversion action immediately */}
-          <div className="order-1 lg:order-2 lg:col-span-7">
+          <Reveal className="order-1 lg:order-2 lg:col-span-7">
             <ContactSection
               key={state?.service ?? 'default'}
               preselectedService={state?.service ?? ''}
               embedded
             />
-          </div>
+          </Reveal>
 
-          <div className="order-2 space-y-4 lg:order-1 lg:col-span-5">
+          <Reveal delay={90} className="order-2 space-y-4 lg:order-1 lg:col-span-5">
             <a
               href={`https://wa.me/${COMPANY_INFO.phoneIntl}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover-lift flex items-center gap-4 rounded-[16px] border border-white/10 bg-[#1d1f24] p-5 transition-[transform,border-color] duration-150 ease-out hover:border-red-500 active:scale-[0.985]"
+              className="flex items-center gap-4 rounded-none border border-white/10 bg-[#1d1f24] p-5"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none bg-red-600 text-white">
                 <Phone className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -53,9 +54,9 @@ export function QuotePage() {
 
             <a
               href={`mailto:${COMPANY_INFO.email}`}
-              className="hover-lift flex items-center gap-4 rounded-[16px] border border-white/10 bg-[#1d1f24] p-5 transition-[transform,border-color] duration-150 ease-out hover:border-red-500 active:scale-[0.985]"
+              className="flex items-center gap-4 rounded-none border border-white/10 bg-[#1d1f24] p-5"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#111215] text-red-600">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none bg-[#111215] text-red-600">
                 <Mail className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -66,8 +67,8 @@ export function QuotePage() {
               </div>
             </a>
 
-            <div className="flex items-center gap-4 rounded-[16px] border border-white/10 bg-[#1d1f24] p-5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#111215] text-red-600">
+            <div className="flex items-center gap-4 rounded-none border border-white/10 bg-[#1d1f24] p-5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none bg-[#111215] text-red-600">
                 <Globe className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -83,20 +84,7 @@ export function QuotePage() {
                 </div>
               </div>
             </div>
-
-            <div className="relative h-60 overflow-hidden rounded-[16px] border border-white/10 bg-[#111215]">
-              <img
-                src={BRAND_PHOTOS.workshopAssemble}
-                alt="Armado especializado de muebles a medida en taller LUTEROS S.A.C."
-                loading="lazy"
-                className="block h-full w-full object-cover"
-              />
-              <div className="absolute bottom-4 left-4 right-4 rounded-[12px] border border-white/15 bg-[#16171a]/92 px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md">
-                <p className="text-sm font-extrabold text-white">Visita técnica y diseño 3D previo</p>
-                <p className="text-[13px] text-zinc-300">Fabricación en taller propio · Lima Metropolitana y Perú</p>
-              </div>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -117,7 +105,7 @@ export function QuotePage() {
                 const expanded = openFaq === idx;
                 const panelId = `faq-panel-${idx}`;
                 return (
-                  <div key={faq.q} className="rounded-[16px] border border-white/10 bg-[#1d1f24]">
+                  <div key={faq.q} className="rounded-none border border-white/10 bg-[#1d1f24]">
                     <button
                       type="button"
                       onClick={() => setOpenFaq(expanded ? null : idx)}

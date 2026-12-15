@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ProjectProcessSection } from '../components/ProjectProcessSection';
 import { BRAND_PHOTOS, CATEGORIES, FEATURED_SOLUTIONS, SAN_LUIS_PROJECT } from '../data/luterosData';
 
 type SectorFilter = 'todos' | 'hogar' | 'corporativo';
@@ -56,11 +57,43 @@ const PORTFOLIO_ITEMS = [
   },
 ];
 
+const IS_PROJECTS_AVAILABLE = false;
+
 export function ProjectsPage() {
   const [selectedSanLuisIdx, setSelectedSanLuisIdx] = useState(0);
   const [filter, setFilter] = useState<SectorFilter>('todos');
   const viewerRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+
+  if (!IS_PROJECTS_AVAILABLE) {
+    return (
+      <section className="mx-auto flex min-h-[70svh] max-w-2xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
+        <span className="inline-flex items-center border border-red-600/40 bg-red-600/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-red-500">
+          Próximamente
+        </span>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          Sección de Proyectos en actualización
+        </h1>
+        <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
+          Esta sección aún no está disponible. Estamos actualizando nuestro portafolio de obras instaladas.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/servicios"
+            className="inline-flex min-h-11 items-center rounded-none bg-red-600 px-6 py-2.5 text-sm font-bold text-white transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-[#111111] active:scale-[0.97]"
+          >
+            Ver servicios
+          </Link>
+          <Link
+            to="/cotizar"
+            className="inline-flex min-h-11 items-center rounded-none border border-white/25 px-6 py-2.5 text-sm font-bold text-white transition-[border-color,background-color,transform] duration-150 ease-out hover:border-white hover:bg-white/10 active:scale-[0.97]"
+          >
+            Cotizar proyecto
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   const activeSanLuisPhoto =
     SAN_LUIS_PROJECT.gallery[selectedSanLuisIdx] ?? SAN_LUIS_PROJECT.gallery[0];
@@ -101,7 +134,7 @@ export function ProjectsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
             ref={viewerRef}
-            className="grid items-stretch overflow-hidden rounded-[18px] border border-white/10 bg-[#1d1f24] lg:grid-cols-12"
+            className="grid items-stretch overflow-hidden rounded-none border border-white/10 bg-[#1d1f24] lg:grid-cols-12"
           >
             {/* Bounded dark stage keeps real field photos crisp without upscaling small shots across 600px+ */}
             <div className="relative min-h-[420px] w-full overflow-hidden bg-[#111215] sm:min-h-[520px] lg:col-span-7 lg:min-h-[600px]">
@@ -111,13 +144,13 @@ export function ProjectsPage() {
                 alt={activeSanLuisPhoto.alt}
                 className="img-settle absolute inset-0 h-full w-full object-cover object-center"
               />
-              <span className="absolute bottom-4 right-4 rounded-[6px] border border-white/10 bg-[#16171a]/90 px-3 py-1 text-[13px] font-medium text-white backdrop-blur-xs">
+              <span className="absolute bottom-4 right-4 rounded-none border border-white/10 bg-[#16171a]/90 px-3 py-1 text-[13px] font-medium text-white backdrop-blur-xs">
                 {activeSanLuisPhoto.label} · {activeSanLuisPhoto.date}
               </span>
             </div>
 
             <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-5">
-              <span className="font-helvetica inline-block w-fit rounded-full bg-red-600 px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-white">
+              <span className="font-helvetica inline-block w-fit rounded-none bg-red-600 px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-white">
                 {SAN_LUIS_PROJECT.badge}
               </span>
               <h2 className="mt-3 text-3xl font-extrabold text-white">
@@ -147,10 +180,9 @@ export function ProjectsPage() {
                       state: { service: 'Proyecto Cocina San Luis (Similar)' },
                     })
                   }
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-bold text-white transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-[#111111] active:scale-[0.97]"
+                  className="inline-flex min-h-11 items-center rounded-none bg-red-600 px-6 py-3 text-sm font-bold text-white transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-[#111111] active:scale-[0.97]"
                 >
                   <span>Cotizar remodelación similar</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -173,17 +205,17 @@ export function ProjectsPage() {
                     onClick={() => handleSelectPhoto(idx)}
                     aria-label={`Ampliar ${photo.label}`}
                     aria-pressed={selected}
-                    className={`group relative aspect-[4/5] w-full overflow-hidden rounded-[10px] bg-[#111215] text-left shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-[transform,box-shadow] duration-150 ease-out active:scale-[0.98] ${
+                    className={`group relative aspect-[4/5] w-full overflow-hidden rounded-none bg-[#111215] text-left shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-[transform,box-shadow] duration-150 ease-out active:scale-[0.98] ${
                       selected
                         ? 'ring-2 ring-red-500 ring-offset-2 ring-offset-[#16171a]'
-                        : 'hover-lift'
+                        : ''
                     }`}
                   >
                     <img
                       src={photo.src}
                       alt={photo.alt}
                       loading="lazy"
-                      className="hover-zoom block h-full w-full object-cover"
+                      className="block h-full w-full object-cover"
                     />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3 pb-2.5 pt-6 text-[13px] font-semibold text-white">
                       {photo.label}
@@ -208,7 +240,7 @@ export function ProjectsPage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2 rounded-2xl border border-white/15 bg-[#1d1f24] p-1.5 sm:inline-flex sm:rounded-full">
+            <div className="flex flex-wrap gap-2 rounded-none border border-white/15 bg-[#1d1f24] p-1.5 sm:inline-flex sm:rounded-none">
               {[
                 { id: 'todos' as const, label: 'Todos' },
                 { id: 'hogar' as const, label: 'Hogar · Residencial' },
@@ -219,7 +251,7 @@ export function ProjectsPage() {
                   type="button"
                   onClick={() => setFilter(tab.id)}
                   aria-pressed={filter === tab.id}
-                  className={`min-h-10 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
+                  className={`min-h-10 whitespace-nowrap rounded-none px-4 py-2 text-xs font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
                     filter === tab.id
                       ? 'bg-red-600 text-white'
                       : 'text-zinc-300 hover:text-white'
@@ -237,28 +269,27 @@ export function ProjectsPage() {
                 key={item.id}
                 to="/cotizar"
                 state={{ service: item.serviceName }}
-                className="group hover-lift relative block min-h-[300px] overflow-hidden rounded-[16px] border border-white/10 bg-[#111215] transition-[transform,border-color] duration-150 ease-out active:scale-[0.985] sm:min-h-[320px]"
+                className="relative block min-h-[300px] overflow-hidden rounded-none border border-white/10 bg-[#111215] sm:min-h-[320px]"
               >
                 <img
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
-                  className="hover-zoom absolute inset-0 h-full w-full object-cover object-center"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
                 />
 
                 <span
-                  className={`absolute left-5 top-5 z-[1] rounded-[6px] px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-white ${
+                  className={`absolute left-5 top-5 z-[1] rounded-none px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-white ${
                     item.sector === 'hogar' ? 'bg-red-600' : 'bg-[#16171a]/90 border border-white/15'
                   }`}
                 >
                   {item.sector === 'hogar' ? 'Hogar · Residencial' : 'Oficinas · Corporativo'}
                 </span>
 
-                <div className="absolute bottom-5 left-5 right-5 z-[1] rounded-[12px] border border-white/15 bg-[#16171a]/92 px-4 py-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md">
+                <div className="absolute bottom-5 left-5 right-5 z-[1] rounded-none border border-white/15 bg-[#16171a]/92 px-4 py-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md">
                   <h3 className="text-base font-extrabold text-white">{item.title}</h3>
-                  <p className="mt-1 inline-flex items-center gap-2 text-[13px] font-semibold text-zinc-300 transition-colors group-hover:text-red-600">
-                    <span>{item.location} · Cotizar similar</span>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+                  <p className="mt-1 text-[13px] font-semibold text-zinc-300">
+                    {item.location} · Cotizar similar
                   </p>
                 </div>
               </Link>
@@ -266,6 +297,8 @@ export function ProjectsPage() {
           </div>
         </div>
       </section>
+
+      <ProjectProcessSection />
     </>
   );
 }

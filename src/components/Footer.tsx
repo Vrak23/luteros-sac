@@ -2,12 +2,13 @@ import { ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { COMPANY_INFO, SECTORS } from '../data/luterosData';
 import { LuterosLogo } from './LuterosLogo';
+import { Reveal } from './Reveal';
 
 export function Footer() {
   return (
     <footer>
       <div className="border-t border-white/10 bg-[#0e0f12] text-zinc-300">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="grid gap-10 text-center md:grid-cols-3 md:text-left">
             <div className="flex flex-col items-center md:items-start">
               <LuterosLogo variant="dark" className="h-9 w-auto" />
@@ -30,7 +31,7 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/servicios#proceso" className="hover:text-red-600">
+                  <Link to="/proyectos#proceso" className="hover:text-red-600">
                     Proceso de Fabricación 3D
                   </Link>
                 </li>
@@ -102,7 +103,7 @@ export function Footer() {
               </span>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </footer>
   );

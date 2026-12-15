@@ -18,8 +18,8 @@ export function Navbar() {
 
   // The drawer is open only for the path it was opened on, so any navigation closes it
   const menuOpen = openPath === pathname;
-  const isHome = pathname === '/';
-  const transparentOverHero = isHome && !scrolled && !menuOpen;
+  const isHeroBackdrop = pathname === '/' || pathname === '/nosotros';
+  const transparentOverHero = isHeroBackdrop && !scrolled && !menuOpen;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -81,7 +81,7 @@ export function Navbar() {
 
             <Link
               to="/cotizar"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-red-600 px-5 py-2 text-[13px] font-bold text-white transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-[#111111] active:scale-[0.97]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-none bg-red-600 px-5 py-2 text-[13px] font-bold text-white transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-[#111111] active:scale-[0.97]"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
               <span>Cotizar</span>
@@ -93,7 +93,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
               aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10 active:scale-[0.95] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-none text-white transition-colors hover:bg-white/10 active:scale-[0.95] lg:hidden"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -110,7 +110,7 @@ export function Navbar() {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `flex min-h-12 items-center rounded-xl px-4 text-sm font-bold ${
+                  `flex min-h-12 items-center rounded-none px-4 text-sm font-bold ${
                     isActive
                       ? 'bg-red-600/20 text-red-600'
                       : 'text-zinc-200 hover:bg-white/5 hover:text-white'
@@ -123,7 +123,7 @@ export function Navbar() {
           </nav>
           <a
             href={`tel:+${COMPANY_INFO.phoneIntl}`}
-            className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 text-sm font-bold text-white"
+            className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-none border border-white/20 text-sm font-bold text-white"
           >
             <Phone className="h-4 w-4 text-red-600" aria-hidden="true" />
             <span>Llamar {COMPANY_INFO.phoneDisplay}</span>

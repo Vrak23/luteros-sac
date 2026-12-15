@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, ExternalLink, MessageCircle, Ruler, Send, ShieldCheck } from 'lucide-react';
+import { Check, Copy, ExternalLink, MessageCircle, Ruler, Send } from 'lucide-react';
 import { CATEGORIES, COMPANY_INFO, QUOTE_DISTRICTS } from '../data/luterosData';
 
 interface ContactSectionProps {
@@ -246,7 +246,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="contact-form-title"
-      className="rounded-3xl border border-white/10 bg-[#1d1f24] p-6 sm:p-10"
+      className="rounded-none border border-white/10 bg-[#1d1f24] p-6 sm:p-10"
     >
       <div className={embedded ? 'text-left' : 'text-center'}>
         <h2 id="contact-form-title" className="text-2xl font-extrabold text-white sm:text-3xl">
@@ -280,7 +280,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
             aria-invalid={errors.fullName ? 'true' : undefined}
             aria-describedby={errors.fullName ? 'quote-name-error' : undefined}
             placeholder="Tu nombre o razón social"
-            className="field-control min-h-12 w-full rounded-xl border border-white/15 bg-[#121316] px-4 py-3 text-base text-white placeholder:text-zinc-400"
+            className="field-control min-h-12 w-full rounded-none border border-white/15 bg-[#121316] px-4 py-3 text-base text-white placeholder:text-zinc-400"
           />
           {errors.fullName && (
             <p id="quote-name-error" className="mt-1.5 text-xs font-semibold text-red-600">
@@ -311,7 +311,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
             aria-invalid={errors.phone ? 'true' : undefined}
             aria-describedby={errors.phone ? 'quote-phone-error' : undefined}
             placeholder="Ej. 904 194 335"
-            className="field-control min-h-12 w-full rounded-xl border border-white/15 bg-[#121316] px-4 py-3 text-base text-white placeholder:text-zinc-400"
+            className="field-control min-h-12 w-full rounded-none border border-white/15 bg-[#121316] px-4 py-3 text-base text-white placeholder:text-zinc-400"
           />
           {errors.phone && (
             <p id="quote-phone-error" className="mt-1.5 text-xs font-semibold text-red-600">
@@ -332,7 +332,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
               setService(e.target.value);
               if (submissionState) setSubmissionState(null);
             }}
-            className="min-h-12 w-full rounded-xl border border-white/15 bg-[#121316] px-4 py-3 text-base text-white"
+            className="min-h-12 w-full rounded-none border border-white/15 bg-[#121316] px-4 py-3 text-base text-white"
           >
             {preselectedService &&
               !CATEGORIES.some((c) => c.name === preselectedService) && (
@@ -372,7 +372,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
             onBlur={(e) => handleBlur('district', e.target.value)}
             aria-invalid={errors.district ? 'true' : undefined}
             aria-describedby={errors.district ? 'quote-district-error' : undefined}
-            className="field-control min-h-12 w-full rounded-xl border border-white/15 bg-[#121316] px-4 py-3 text-base text-white"
+            className="field-control min-h-12 w-full rounded-none border border-white/15 bg-[#121316] px-4 py-3 text-base text-white"
           >
             <option value="">Selecciona tu distrito o ciudad</option>
             {QUOTE_DISTRICTS.map((dist) => (
@@ -408,7 +408,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
               aria-invalid={errors.customCity ? 'true' : undefined}
               aria-describedby={errors.customCity ? 'quote-custom-city-error' : undefined}
               placeholder="Ej. Arequipa, Trujillo, Chorrillos..."
-              className="field-control min-h-12 w-full rounded-xl border border-white/15 bg-[#121316] px-4 py-3 text-base text-white placeholder:text-zinc-400"
+              className="field-control min-h-12 w-full rounded-none border border-white/15 bg-[#121316] px-4 py-3 text-base text-white placeholder:text-zinc-400"
             />
             {errors.customCity && (
               <p id="quote-custom-city-error" className="mt-1.5 text-xs font-semibold text-red-600">
@@ -440,7 +440,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
                 }
               }}
               aria-pressed={noMeasuresYet}
-              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-none border px-3.5 py-1.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
                 noMeasuresYet
                   ? 'border-red-500 bg-red-600/20 text-white'
                   : 'border-white/15 bg-[#121316] text-zinc-300 hover:border-white/35'
@@ -471,7 +471,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
                 ? 'Opcional: cuéntanos qué ambiente quieres remodelar o cuándo podemos visitarte.'
                 : 'Ej. Cocina en L de 3.2m x 2.4m con tablero de cuarzo, o closet empotrado de 2.6m...'
             }
-            className="field-control w-full rounded-xl border border-white/15 bg-[#121316] px-4 py-3 text-base text-white placeholder:text-zinc-400"
+            className="field-control w-full rounded-none border border-white/15 bg-[#121316] px-4 py-3 text-base text-white placeholder:text-zinc-400"
           />
           {errors.message && (
             <p id="quote-message-error" className="mt-1.5 text-xs font-semibold text-red-600">
@@ -484,7 +484,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
-          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-extrabold text-white transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-[#111111] active:scale-[0.97]"
+          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-none bg-red-600 px-6 py-3 text-sm font-extrabold text-white transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-[#111111] active:scale-[0.97]"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>Enviar Cotización por WhatsApp</span>
@@ -492,27 +492,18 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
         <button
           type="button"
           onClick={handleEmailFallback}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-[#121316] px-6 py-3 text-sm font-bold text-white transition-[border-color,background-color,transform] duration-150 ease-out hover:border-red-500 active:scale-[0.97]"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-none border border-white/20 bg-[#121316] px-6 py-3 text-sm font-bold text-white transition-[border-color,background-color,transform] duration-150 ease-out hover:border-red-500 active:scale-[0.97]"
         >
           <Send className="h-4 w-4 text-red-600" aria-hidden="true" />
           <span>Enviar por Correo</span>
         </button>
       </div>
 
-      <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[13px] font-medium text-zinc-300">
-        <span className="inline-flex items-center gap-1.5">
-          <ShieldCheck className="h-4 w-4 text-red-600" aria-hidden="true" />
-          <span>Presupuesto bajo Política Libro Abierto</span>
-        </span>
-        <span className="text-zinc-500" aria-hidden="true">·</span>
-        <span>Diseño 3D previo sin sorpresas</span>
-      </p>
-
       {submissionState && (
         <div
           role="status"
           aria-live="polite"
-          className={`mt-5 rounded-2xl border p-4 text-sm ${
+          className={`mt-5 rounded-none border p-4 text-sm ${
             submissionState.type === 'whatsapp-blocked'
               ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
               : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
@@ -524,7 +515,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
               href={submissionState.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-emerald-500 active:scale-[0.97]"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-none bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-emerald-500 active:scale-[0.97]"
             >
               <span>Abrir WhatsApp ahora</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -532,7 +523,7 @@ export function ContactSection({ preselectedService, embedded = false }: Contact
             <button
               type="button"
               onClick={handleCopySummary}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 bg-[#121316] px-4 py-2 text-xs font-bold text-white transition-[border-color,transform] duration-150 ease-out hover:border-white active:scale-[0.97]"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-none border border-white/25 bg-[#121316] px-4 py-2 text-xs font-bold text-white transition-[border-color,transform] duration-150 ease-out hover:border-white active:scale-[0.97]"
             >
               {copied ? (
                 <>
