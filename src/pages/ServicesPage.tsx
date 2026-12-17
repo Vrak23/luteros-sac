@@ -2,7 +2,7 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ProjectProcessSection } from '../components/ProjectProcessSection';
 import { Reveal } from '../components/Reveal';
-import { CATEGORIES } from '../data/luterosData';
+import { CATEGORIES, COMPANY_INFO } from '../data/luterosData';
 
 const IS_CATEGORY_CATALOG_AVAILABLE = false;
 
@@ -244,17 +244,46 @@ export function ServicesPage() {
     );
   }
 
+  const heroBackdropImg =
+    CATEGORIES.find((c) => c.id === 'cat-taller')?.bannerImage ?? CATEGORIES[0].bannerImage;
+
   /* ── Default /servicios Overview: Full-Width Product Category Banners ── */
   return (
     <>
-      <section className="border-b border-white/10 bg-[#121316] py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Servicios y Catálogo de Productos
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-            Explora nuestras especialidades a pantalla completa y entra en cualquier categoría para ver sus modelos a medida.
-          </p>
+      <section className="relative -mt-16 overflow-hidden border-b border-white/10 bg-[#121316] pb-12 pt-28 sm:pt-32 lg:pb-16">
+        <img
+          src={heroBackdropImg}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          width={1344}
+          height={756}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center brightness-[0.82] contrast-[1.05]"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(12,13,16,0.72) 0%, rgba(12,13,16,0.44) 38%, rgba(12,13,16,0.64) 78%, rgba(12,13,16,0.92) 100%), linear-gradient(90deg, rgba(12,13,16,0.86) 0%, rgba(12,13,16,0.52) 48%, rgba(12,13,16,0.34) 100%)',
+          }}
+        />
+
+        <div className="relative z-[1] mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="bevel-3d-slab relative w-full border border-white/15 bg-[#0c0d10]/88 p-7 backdrop-blur-md sm:p-10">
+            <h1 className="font-anton text-[2.35rem] leading-[0.98] tracking-[0.04em] text-white sm:text-[3.1rem] lg:text-[3.55rem]">
+              SERVICIOS Y CATÁLOGO DE PRODUCTOS
+            </h1>
+            <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-300">
+              {COMPANY_INFO.name} · Fabricación a medida y diseño 3D · {COMPANY_INFO.location}
+            </p>
+
+            <div className="mt-5 border-t border-white/12 pt-5">
+              <p className="max-w-[74ch] text-sm leading-relaxed text-zinc-200 sm:text-base">
+                Explora nuestras especialidades a pantalla completa y entra en cualquier categoría para ver sus modelos a medida.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

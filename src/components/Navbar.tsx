@@ -14,11 +14,17 @@ const PAGE_LINKS = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [openPath, setOpenPath] = useState<string | null>(null);
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
   // The drawer is open only for the path it was opened on, so any navigation closes it
   const menuOpen = openPath === pathname;
-  const isHeroBackdrop = pathname === '/' || pathname === '/nosotros';
+  const hasServiceCategory =
+    pathname === '/servicios' && Boolean(new URLSearchParams(search).get('cat'));
+  const isHeroBackdrop =
+    pathname === '/' ||
+    pathname === '/nosotros' ||
+    pathname === '/proyectos' ||
+    (pathname === '/servicios' && !hasServiceCategory);
   const transparentOverHero = isHeroBackdrop && !scrolled && !menuOpen;
 
   useEffect(() => {

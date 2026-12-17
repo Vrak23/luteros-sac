@@ -10,6 +10,7 @@ import cocinaInstalacion from '../assets/images/cocina-instalacion.webp';
 import cocinaAntes from '../assets/images/cocina-antes.webp';
 import cocinaRemodelada from '../assets/images/cocina-remodelada.webp';
 import oficinaDirectorio from '../assets/images/oficina-directorio.webp';
+import oficinaRecepcion from '../assets/images/oficina-recepcion.jpg';
 import disenoConcepto from '../assets/images/diseno-concepto.webp';
 import dormitorio3d from '../assets/images/dormitorio-3d.webp';
 import dormitorioReal from '../assets/images/dormitorio-real.webp';
@@ -714,6 +715,7 @@ export const BRAND_PHOTOS = {
   building: mockupEdificio,
   hardhat: mockupCascoObra,
   corporateWall: mockupMuroCorporativo,
+  corporateReception: oficinaRecepcion,
   blackReception: mockupRecepcionNegra,
   receptionBackdrop: heroRecepcionLuteros,
 };

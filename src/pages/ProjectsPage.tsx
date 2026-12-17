@@ -1,304 +1,419 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ProjectProcessSection } from '../components/ProjectProcessSection';
-import { BRAND_PHOTOS, CATEGORIES, FEATURED_SOLUTIONS, SAN_LUIS_PROJECT } from '../data/luterosData';
+import { Reveal } from '../components/Reveal';
+import {
+  BRAND_PHOTOS,
+  CATEGORIES,
+  COMPANY_INFO,
+  FEATURED_SOLUTIONS,
+  SAN_LUIS_PROJECT,
+} from '../data/luterosData';
 
-type SectorFilter = 'todos' | 'hogar' | 'corporativo';
+const SAN_LUIS_SHORT_LABELS = [
+  'Terminada',
+  'Antes',
+  'Vista U/L',
+  'Condimentero',
+  'Cajonería',
+] as const;
 
-const PORTFOLIO_ITEMS = [
+const RESIDENTIAL_COMPANIONS = [
   {
-    id: 'port-san-luis',
-    sector: 'hogar' as const,
-    title: 'Remodelación Integral Cocina San Luis',
-    location: 'San Luis, Lima',
-    image: SAN_LUIS_PROJECT.gallery[0].src,
-    serviceName: 'Proyecto Cocina San Luis (Similar)',
-  },
-  {
-    id: 'port-closet-blanco',
-    sector: 'hogar' as const,
+    id: 'res-closets',
     title: 'Closet Empotrado Piso a Techo',
-    location: 'Dormitorio Residencial',
+    subtitle: 'Dormitorio residencial · Aprovechamiento total de vano',
+    description:
+      'Módulos fabricados a medida exacta del muro con puertas corredizas sobre riel de aluminio silencioso, maletero superior continuo y banca flotante con cajonería integrada.',
+    specs: 'Melamina 18 mm · Riel de aluminio · Cierre suave',
     image: CATEGORIES[1].image,
+    imageAlt: 'Closet blanco empotrado de piso a techo con puertas corredizas y cajonera flotante',
+    catalogHref: '/servicios?cat=cat-closets',
     serviceName: 'Closets Empotrados',
   },
   {
-    id: 'port-dormitorio-rojo',
-    sector: 'hogar' as const,
-    title: 'Dormitorio Personalizado a Medida',
-    location: 'Ejecución fiel a diseño 3D',
-    image: CATEGORIES[2].image,
+    id: 'res-cajoneria',
+    title: 'Módulos Interiores y Cajonería Telescópica',
+    subtitle: 'Vestidores y dormitorios · Montaje técnico propio',
+    description:
+      'Fabricación e instalación de interiores modulados con repisas regulables, bloques de cajones profundos sobre correderas telescópicas de extracción total y barras reforzadas.',
+    specs: 'Correderas telescópicas · División personalizada · Montaje en obra',
+    image: FEATURED_SOLUTIONS[1].variants[1].image,
+    imageAlt: 'Técnico de LUTEROS instalando cajonería telescópica y repisas interiores a medida',
+    catalogHref: '/servicios?cat=cat-dormitorios',
     serviceName: 'Dormitorios y Tocadores',
   },
-  {
-    id: 'port-oficina',
-    sector: 'corporativo' as const,
-    title: 'Implementación Integral de Oficinas',
-    location: 'Espacios Operativos y Colaborativos',
-    image: CATEGORIES[3].image,
-    serviceName: 'Oficinas e Implementación',
-  },
-  {
-    id: 'port-directorio',
-    sector: 'corporativo' as const,
-    title: 'Sala de Directorio Corporativo',
-    location: 'Mesa, acústica e iluminación',
-    image: FEATURED_SOLUTIONS[3].variants[0].image,
-    serviceName: 'Oficinas e Implementación',
-  },
-  {
-    id: 'port-recepcion',
-    sector: 'corporativo' as const,
-    title: 'Recepción y Muro Corporativo',
-    location: 'Señalética e imagen empresarial',
-    image: BRAND_PHOTOS.corporateWall,
-    serviceName: 'Oficinas e Implementación',
-  },
-];
+] as const;
 
-const IS_PROJECTS_AVAILABLE = false;
+const CORPORATE_WORKS = [
+  {
+    id: 'corp-oficinas',
+    title: 'Implementación Integral de Oficinas',
+    subtitle: 'Espacios operativos y colaborativos',
+    description:
+      'Mesas de trabajo multipuesto con pasacables, cerramientos en cristal templado con perfilería negra, falso cielo amaderado e iluminación arquitectónica lineal.',
+    scope: 'Mobiliario operativo · Tabiquería · Iluminación',
+    image: CATEGORIES[3].image,
+    imageAlt: 'Oficina corporativa implementada con estaciones multipuesto, divisiones de vidrio y cielo amaderado',
+    serviceName: 'Oficinas e Implementación',
+  },
+  {
+    id: 'corp-directorio',
+    title: 'Sala de Directorio Ejecutiva',
+    subtitle: 'Reuniones de alta dirección',
+    description:
+      'Mesa de directorio a medida con conectividad integrada en cubierta, credenza lateral continua de almacenamiento, tratamiento acústico e iluminación suspendida.',
+    scope: 'Mesa ejecutiva · Acústica · Puntos de datos',
+    image: FEATURED_SOLUTIONS[3].variants[0].image,
+    imageAlt: 'Sala de directorio corporativo con mesa ejecutiva de madera, luminaria lineal y divisiones acústicas',
+    serviceName: 'Oficinas e Implementación',
+  },
+  {
+    id: 'corp-recepcion',
+    title: 'Recepción e Identidad Corporativa',
+    subtitle: 'Hall de ingreso e imagen empresarial',
+    description:
+      'Revestimientos murales en acabado pétreo mate, logotipo volumétrico retroiluminado o metálico y counters de recepción diseñados a la medida del flujo de visitas.',
+    scope: 'Muro corporativo · Señalética 3D · Recepción',
+    image: BRAND_PHOTOS.corporateReception,
+    imageAlt: 'Recepción corporativa con counter de listones de roble, tablero oscuro retroiluminado, muro pétreo mate y mamparas de vidrio',
+    serviceName: 'Oficinas e Implementación',
+  },
+] as const;
 
 export function ProjectsPage() {
   const [selectedSanLuisIdx, setSelectedSanLuisIdx] = useState(0);
-  const [filter, setFilter] = useState<SectorFilter>('todos');
-  const viewerRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
-
-  if (!IS_PROJECTS_AVAILABLE) {
-    return (
-      <section className="mx-auto flex min-h-[70svh] max-w-2xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
-        <span className="inline-flex items-center border border-red-600/40 bg-red-600/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-red-500">
-          Próximamente
-        </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-          Sección de Proyectos en actualización
-        </h1>
-        <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
-          Esta sección aún no está disponible. Estamos actualizando nuestro portafolio de obras instaladas.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link
-            to="/"
-            className="inline-flex min-h-11 items-center rounded-none bg-red-600 px-6 py-2.5 text-sm font-bold text-white transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-[#111111] active:scale-[0.97]"
-          >
-            Volver al inicio
-          </Link>
-          <Link
-            to="/cotizar"
-            className="inline-flex min-h-11 items-center rounded-none border border-white/25 px-6 py-2.5 text-sm font-bold text-white transition-[border-color,background-color,transform] duration-150 ease-out hover:border-white hover:bg-white/10 active:scale-[0.97]"
-          >
-            Cotizar proyecto
-          </Link>
-        </div>
-      </section>
-    );
-  }
 
   const activeSanLuisPhoto =
     SAN_LUIS_PROJECT.gallery[selectedSanLuisIdx] ?? SAN_LUIS_PROJECT.gallery[0];
 
-  const visiblePortfolio =
-    filter === 'todos'
-      ? PORTFOLIO_ITEMS
-      : PORTFOLIO_ITEMS.filter((item) => item.sector === filter);
-
-  const handleSelectPhoto = (idx: number) => {
-    setSelectedSanLuisIdx(idx);
-    if (viewerRef.current) {
-      const rect = viewerRef.current.getBoundingClientRect();
-      if (rect.top < 0 || rect.bottom > window.innerHeight) {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        viewerRef.current.scrollIntoView({
-          behavior: reduced ? 'auto' : 'smooth',
-          block: 'nearest',
-        });
-      }
-    }
-  };
+  const backdropImg =
+    CATEGORIES.find((c) => c.id === 'cat-diseno3d')?.bannerImage ?? CATEGORIES[0].bannerImage;
 
   return (
-    <>
-      <section className="border-b border-white/10 bg-[#121316] py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Proyectos Instalados
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-            Evidencia real de remodelaciones residenciales, mobiliario empotrado e implementación corporativa en Lima y el Perú.
-          </p>
-        </div>
-      </section>
+    <div className="-mt-16 grid grid-cols-1 overflow-x-clip">
+      {/* Sticky full-viewport architectural backdrop coherent with Nosotros and Inicio */}
+      <div
+        className="pointer-events-none sticky top-0 z-0 col-start-1 row-start-1 h-[100svh] w-full self-start overflow-hidden bg-[#121316]"
+        aria-hidden="true"
+      >
+        <img
+          src={backdropImg}
+          alt=""
+          fetchPriority="high"
+          width={1344}
+          height={756}
+          className="block h-full w-full object-cover object-center brightness-[0.82] contrast-[1.05]"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(12,13,16,0.72) 0%, rgba(12,13,16,0.44) 38%, rgba(12,13,16,0.64) 78%, rgba(12,13,16,0.92) 100%), linear-gradient(90deg, rgba(12,13,16,0.86) 0%, rgba(12,13,16,0.52) 48%, rgba(12,13,16,0.34) 100%)',
+          }}
+        />
+      </div>
 
-      <section className="bg-[#16171a] py-14 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div
-            ref={viewerRef}
-            className="grid items-stretch overflow-hidden rounded-none border border-white/10 bg-[#1d1f24] lg:grid-cols-12"
-          >
-            {/* Bounded dark stage keeps real field photos crisp without upscaling small shots across 600px+ */}
-            <div className="relative min-h-[420px] w-full overflow-hidden bg-[#111215] sm:min-h-[520px] lg:col-span-7 lg:min-h-[600px]">
-              <img
-                key={activeSanLuisPhoto.label}
-                src={activeSanLuisPhoto.src}
-                alt={activeSanLuisPhoto.alt}
-                className="img-settle absolute inset-0 h-full w-full object-cover object-center"
-              />
-              <span className="absolute bottom-4 right-4 rounded-none border border-white/10 bg-[#16171a]/90 px-3 py-1 text-[13px] font-medium text-white backdrop-blur-xs">
-                {activeSanLuisPhoto.label} · {activeSanLuisPhoto.date}
-              </span>
-            </div>
+      {/* Rectilinear architectural folios floating over the studio backdrop */}
+      <div className="relative z-[1] col-start-1 row-start-1">
+        {/* Apertura Editorial */}
+        <section className="pb-12 pt-28 sm:pt-32 lg:pb-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="bevel-3d-slab relative w-full border border-white/15 bg-[#0c0d10]/88 p-7 backdrop-blur-md sm:p-10">
+              <div className="relative z-[1]">
+                <h1 className="font-anton text-[2.35rem] leading-[0.98] tracking-[0.04em] text-white sm:text-[3.1rem] lg:text-[3.55rem]">
+                  PROYECTOS INSTALADOS
+                </h1>
+                <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-300">
+                  {COMPANY_INFO.name} · Evidencia en obra · {COMPANY_INFO.location}
+                </p>
 
-            <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-5">
-              <span className="font-helvetica inline-block w-fit rounded-none bg-red-600 px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-white">
-                {SAN_LUIS_PROJECT.badge}
-              </span>
-              <h2 className="mt-3 text-3xl font-extrabold text-white">
-                {SAN_LUIS_PROJECT.title}
-              </h2>
-              <p className="mt-1 text-[13px] font-bold text-red-600">
-                {SAN_LUIS_PROJECT.subtitle}
-              </p>
-              <p className="mt-3.5 text-sm leading-relaxed text-zinc-300">
-                {SAN_LUIS_PROJECT.description}
-              </p>
-
-              <ul className="mt-5 space-y-2">
-                {SAN_LUIS_PROJECT.deliverables.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm font-medium text-zinc-200">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-7">
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigate('/cotizar', {
-                      state: { service: 'Proyecto Cocina San Luis (Similar)' },
-                    })
-                  }
-                  className="inline-flex min-h-11 items-center rounded-none bg-red-600 px-6 py-3 text-sm font-bold text-white transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-[#111111] active:scale-[0.97]"
-                >
-                  <span>Cotizar remodelación similar</span>
-                </button>
+                <div className="mt-5 border-t border-white/12 pt-5">
+                  <p className="max-w-[74ch] text-sm leading-relaxed text-zinc-200 sm:text-base">
+                    Obras residenciales y corporativas ejecutadas a medida en nuestro taller e instaladas listas para operar. Explora nuestros proyectos organizados por especialidad y conoce el proceso de validación 3D detrás de cada entrega.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
+        </section>
 
-          <div className="mt-10">
-            <h3 className="text-lg font-extrabold text-white">
-              Galería real del proyecto ({SAN_LUIS_PROJECT.gallery.length} vistas)
-            </h3>
-            <p className="mt-1 text-sm text-zinc-400">
-              Selecciona cualquier vista para inspeccionar el antes, la distribución final y los herrajes instalados.
-            </p>
-            <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-              {SAN_LUIS_PROJECT.gallery.map((photo, idx) => {
-                const selected = idx === selectedSanLuisIdx;
-                return (
-                  <button
-                    key={photo.label}
-                    type="button"
-                    onClick={() => handleSelectPhoto(idx)}
-                    aria-label={`Ampliar ${photo.label}`}
-                    aria-pressed={selected}
-                    className={`group relative aspect-[4/5] w-full overflow-hidden rounded-none bg-[#111215] text-left shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-[transform,box-shadow] duration-150 ease-out active:scale-[0.98] ${
-                      selected
-                        ? 'ring-2 ring-red-500 ring-offset-2 ring-offset-[#16171a]'
-                        : ''
-                    }`}
-                  >
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      loading="lazy"
-                      className="block h-full w-full object-cover"
-                    />
-                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3 pb-2.5 pt-6 text-[13px] font-semibold text-white">
-                      {photo.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-white/10 bg-[#121316] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
-                Obras por segmento
+        {/* Capítulo 1: Obras Residenciales y a Medida */}
+        <section id="residencial" className="py-12 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal className="w-full border border-white/15 bg-[#0c0d10]/86 px-7 py-6 backdrop-blur-md sm:px-9">
+              <h2 className="font-anton text-3xl leading-[1.02] tracking-[0.03em] text-white sm:text-4xl">
+                OBRAS RESIDENCIALES Y A MEDIDA
               </h2>
-              <p className="mt-1 text-sm text-zinc-400">
-                Filtra entre proyectos residenciales para hogar y soluciones corporativas para empresas.
+              <p className="mt-2.5 max-w-[72ch] text-sm leading-relaxed text-zinc-300 sm:text-base">
+                Remodelación integral de cocinas, closets de piso a techo y módulos interiores diseñados para cada centímetro disponible.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="flex flex-wrap gap-2 rounded-none border border-white/15 bg-[#1d1f24] p-1.5 sm:inline-flex sm:rounded-none">
-              {[
-                { id: 'todos' as const, label: 'Todos' },
-                { id: 'hogar' as const, label: 'Hogar · Residencial' },
-                { id: 'corporativo' as const, label: 'Oficinas · Corporativo' },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setFilter(tab.id)}
-                  aria-pressed={filter === tab.id}
-                  className={`min-h-10 whitespace-nowrap rounded-none px-4 py-2 text-xs font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
-                    filter === tab.id
-                      ? 'bg-red-600 text-white'
-                      : 'text-zinc-300 hover:text-white'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
+            {/* Caso Principal Integrado: Cocina San Luis (visor + tira de 5 vistas + ficha técnica en un solo monolito) */}
+            <Reveal delay={70} className="mt-8">
+              <article className="bevel-3d-slab grid border border-white/15 bg-[#0c0d10]/90 backdrop-blur-md lg:grid-cols-12 lg:divide-x lg:divide-white/12">
+                {/* Columna izquierda: Escenario de inspección sin recortes + selector acoplado */}
+                <div className="flex flex-col divide-y divide-white/12 lg:col-span-7">
+                  <div className="relative flex min-h-[340px] flex-1 items-center justify-center overflow-hidden bg-[#08090c] p-4 sm:min-h-[430px] sm:p-7">
+                    <img
+                      src={activeSanLuisPhoto.src}
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-22 blur-2xl"
+                    />
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {visiblePortfolio.map((item) => (
-              <Link
-                key={item.id}
-                to="/cotizar"
-                state={{ service: item.serviceName }}
-                className="relative block min-h-[300px] overflow-hidden rounded-none border border-white/10 bg-[#111215] sm:min-h-[320px]"
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover object-center"
-                />
+                    <img
+                      key={activeSanLuisPhoto.label}
+                      src={activeSanLuisPhoto.src}
+                      alt={activeSanLuisPhoto.alt}
+                      className="img-settle relative z-[1] max-h-[380px] w-auto max-w-full border border-white/12 object-contain shadow-[0_22px_48px_rgba(0,0,0,0.82)] sm:max-h-[420px]"
+                    />
 
-                <span
-                  className={`absolute left-5 top-5 z-[1] rounded-none px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-white ${
-                    item.sector === 'hogar' ? 'bg-red-600' : 'bg-[#16171a]/90 border border-white/15'
-                  }`}
-                >
-                  {item.sector === 'hogar' ? 'Hogar · Residencial' : 'Oficinas · Corporativo'}
-                </span>
+                    <div className="absolute bottom-3 left-3 right-3 z-[2] flex flex-wrap items-center justify-between gap-2 border border-white/15 bg-[#0c0d10]/92 px-3.5 py-2 backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-4">
+                      <span className="text-xs font-bold text-white sm:text-[13px]">
+                        {activeSanLuisPhoto.label}
+                      </span>
+                      <span className="text-xs font-medium text-zinc-300">
+                        {activeSanLuisPhoto.date} · Vista {selectedSanLuisIdx + 1} de{' '}
+                        {SAN_LUIS_PROJECT.gallery.length}
+                      </span>
+                    </div>
+                  </div>
 
-                <div className="absolute bottom-5 left-5 right-5 z-[1] rounded-none border border-white/15 bg-[#16171a]/92 px-4 py-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md">
-                  <h3 className="text-base font-extrabold text-white">{item.title}</h3>
-                  <p className="mt-1 text-[13px] font-semibold text-zinc-300">
-                    {item.location} · Cotizar similar
-                  </p>
+                  {/* Tira acoplada de 5 vistas dentro del mismo bloque arquitectónico */}
+                  <div
+                    role="group"
+                    aria-label="Vistas reales del Proyecto Cocina San Luis"
+                    className="grid grid-cols-5 divide-x divide-white/12 bg-[#0c0d10]"
+                  >
+                    {SAN_LUIS_PROJECT.gallery.map((photo, idx) => {
+                      const selected = idx === selectedSanLuisIdx;
+                      const shortLabel = SAN_LUIS_SHORT_LABELS[idx] ?? photo.label;
+                      return (
+                        <button
+                          key={photo.label}
+                          type="button"
+                          onClick={() => setSelectedSanLuisIdx(idx)}
+                          aria-pressed={selected}
+                          aria-label={`${shortLabel} — ${photo.label}`}
+                          className={`group relative flex flex-col items-center p-2 text-center transition-colors duration-150 sm:p-2.5 ${
+                            selected
+                              ? 'bg-red-600/18 text-white ring-2 ring-inset ring-red-500'
+                              : 'text-zinc-300 hover:bg-white/[0.04] hover:text-white'
+                          }`}
+                        >
+                          <div className="aspect-[4/3] w-full overflow-hidden bg-[#08090c]">
+                            <img
+                              src={photo.src}
+                              alt=""
+                              loading="lazy"
+                              className={`block h-full w-full object-cover transition-opacity duration-150 ${
+                                selected ? 'opacity-100' : 'opacity-70 group-hover:opacity-100'
+                              }`}
+                            />
+                          </div>
+                          <span className="mt-1.5 line-clamp-1 text-[11px] font-bold tracking-tight sm:text-xs">
+                            {shortLabel}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      <ProjectProcessSection />
-    </>
+                {/* Columna derecha: Ficha técnica y entregables */}
+                <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-5">
+                  <div>
+                    <h3 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                      {SAN_LUIS_PROJECT.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.16em] text-red-400">
+                      San Luis, Lima · Caso real antes y después
+                    </p>
+
+                    <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+                      {SAN_LUIS_PROJECT.description}
+                    </p>
+
+                    <ul
+                      role="list"
+                      className="mt-6 space-y-2.5 border-t border-white/12 pt-5"
+                    >
+                      {SAN_LUIS_PROJECT.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-[13px] font-medium leading-snug text-zinc-200 sm:text-sm"
+                        >
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-red-500"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-8 grid grid-cols-1 gap-3 border-t border-white/12 pt-6 sm:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigate('/cotizar', {
+                          state: { service: 'Proyecto Cocina San Luis (Similar)' },
+                        })
+                      }
+                      className="inline-flex min-h-11 w-full items-center justify-center bg-red-600 px-5 py-2.5 text-center text-xs font-bold uppercase tracking-[0.14em] text-white transition-[background-color,color,transform] duration-200 ease-out hover:bg-white hover:text-[#0c0d10] active:scale-[0.98]"
+                    >
+                      <span>Cotizar cocina similar</span>
+                    </button>
+
+                    <Link
+                      to="/servicios?cat=cat-cocinas"
+                      className="inline-flex min-h-11 w-full items-center justify-center border border-white/30 px-5 py-2.5 text-center text-xs font-bold uppercase tracking-[0.14em] text-white transition-[background-color,color,border-color] duration-200 hover:border-white hover:bg-white hover:text-[#0c0d10]"
+                    >
+                      Ver catálogo cocinas
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+
+            {/* Dúo Complementario Residencial (sin repetir Cocina San Luis ni el dormitorio del proceso 3D) */}
+            <Reveal delay={110} className="mt-6">
+              <div className="bevel-3d-slab grid divide-y divide-white/12 border border-white/15 bg-[#0c0d10]/88 backdrop-blur-md lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+                {RESIDENTIAL_COMPANIONS.map((work) => (
+                  <article key={work.id} className="flex flex-col">
+                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-white/12 bg-[#090a0d]">
+                      <img
+                        src={work.image}
+                        alt={work.imageAlt}
+                        loading="lazy"
+                        className="block h-full w-full object-cover object-center"
+                      />
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                      <div>
+                        <h3 className="text-xl font-extrabold tracking-tight text-white">
+                          {work.title}
+                        </h3>
+                        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.15em] text-zinc-300">
+                          {work.subtitle}
+                        </p>
+                        <p className="mt-3.5 text-sm leading-relaxed text-zinc-300">
+                          {work.description}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 border-t border-white/12 pt-4">
+                        <p className="text-xs font-semibold text-zinc-300">
+                          {work.specs}
+                        </p>
+                        <div className="mt-4 flex flex-col gap-3">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              navigate('/cotizar', { state: { service: work.serviceName } })
+                            }
+                            className="inline-flex min-h-11 w-full items-center justify-center bg-red-600 px-5 py-2.5 text-center text-xs font-bold uppercase tracking-[0.15em] text-white transition-[background-color,color,transform] duration-200 ease-out hover:bg-white hover:text-[#0c0d10] active:scale-[0.98]"
+                          >
+                            <span>Cotizar {work.serviceName.toLowerCase()}</span>
+                          </button>
+
+                          <Link
+                            to={work.catalogHref}
+                            className="inline-flex min-h-11 w-full items-center justify-center border border-white/25 px-5 py-2.5 text-center text-xs font-bold uppercase tracking-[0.15em] text-zinc-200 transition-[background-color,color,border-color] duration-200 hover:border-white hover:bg-white hover:text-[#0c0d10]"
+                          >
+                            Modelos {work.serviceName.split(' ')[0].toLowerCase()}
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Capítulo 2: Implementación Corporativa y Oficinas */}
+        <section id="corporativo" className="py-12 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal className="flex flex-col justify-between gap-4 border border-white/15 bg-[#0c0d10]/86 px-7 py-6 backdrop-blur-md sm:flex-row sm:items-end sm:px-9">
+              <div>
+                <h2 className="font-anton text-3xl leading-[1.02] tracking-[0.03em] text-white sm:text-4xl">
+                  IMPLEMENTACIÓN CORPORATIVA Y OFICINAS
+                </h2>
+                <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-zinc-300 sm:text-base">
+                  Gestión llave en mano de ambientes empresariales, salas ejecutivas y recepciones corporativas con transparencia de costos.
+                </p>
+              </div>
+
+              <Link
+                to="/servicios?cat=cat-oficinas"
+                className="inline-flex min-h-11 w-full shrink-0 items-center justify-center border border-white/30 px-5 py-2.5 text-center text-xs font-bold uppercase tracking-[0.16em] text-white transition-[background-color,color,border-color] duration-200 hover:border-white hover:bg-white hover:text-[#0c0d10] sm:w-auto"
+              >
+                Catálogo corporativo
+              </Link>
+            </Reveal>
+
+            {/* Tríptico Corporativo Unificado con retícula de 1px */}
+            <Reveal delay={80} className="mt-8">
+              <div className="bevel-3d-slab grid divide-y divide-white/12 border border-white/15 bg-[#0c0d10]/90 backdrop-blur-md lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+                {CORPORATE_WORKS.map((item) => (
+                  <article key={item.id} className="flex flex-col">
+                    <div className="aspect-[4/3] w-full overflow-hidden border-b border-white/12 bg-[#090a0d]">
+                      <img
+                        src={item.image}
+                        alt={item.imageAlt}
+                        loading="lazy"
+                        className="block h-full w-full object-cover object-center"
+                      />
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        <h3 className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-red-400">
+                          {item.subtitle}
+                        </p>
+                        <p className="mt-3 text-[13px] leading-relaxed text-zinc-300 sm:text-sm">
+                          {item.description}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 border-t border-white/12 pt-4">
+                        <p className="text-xs font-semibold text-zinc-300">
+                          {item.scope}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            navigate('/cotizar', {
+                              state: { service: `${item.serviceName} — ${item.title}` },
+                            })
+                          }
+                          className="mt-4 inline-flex min-h-11 w-full items-center justify-center border border-white/25 bg-white/[0.03] px-5 py-2.5 text-center text-xs font-bold uppercase tracking-[0.15em] text-white transition-[background-color,color,border-color] duration-200 hover:border-red-500 hover:bg-red-600"
+                        >
+                          <span>Solicitar propuesta: {item.title.split(' ')[0]}</span>
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Capítulo 3: ¿Cómo desarrollamos tu proyecto? */}
+        <ProjectProcessSection />
+      </div>
+    </div>
   );
 }

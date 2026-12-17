@@ -10,13 +10,21 @@ const PAGE_TITLES: Record<string, string> = {
 };
 
 export function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
     document.title =
       PAGE_TITLES[pathname] ?? 'LUTEROS S.A.C. | Construcción Integral y Muebles a Medida';
-  }, [pathname]);
+
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'auto' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, hash]);
 
   return null;
 }
